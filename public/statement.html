@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>État journalier des surclassements</title>
+  <link rel="stylesheet" href="print.css" />
+  <style>@page { size: A4 landscape; margin: 10mm; } .sheet { max-width: 1250px; }</style>
+</head>
+<body>
+  <div class="bar"><button onclick="window.print()">Imprimer</button></div>
+  <main class="sheet" id="sheet">Chargement…</main>
+  <script src="common.js"></script>
+  <script>
+    const sheet = document.getElementById("sheet");
+    Promise.all([api("/api/statement"), api("/api/me")]).then(([s, me]) => {
+      const rows = s.lines.map((e, i) => {
+        const cancel = e.type === "CANCELLATION";
+        return `<tr>
+          <td>${i + 1}</td>
+          <td><b>${esc(e.numbers.R)}</b><span class="sub">${esc(fmtDateTime(e.at))}</span></td>
+          <td>${cancel ? "Annulation" : esc(KIND_LABEL[e.kind])}${cancel ? `<span class="sub">${esc(KIND_LABEL[e.kind])}</span>` : ""}${e.motive ? `<span class="sub">Motif : ${esc(motiveText(e))}</span>` : ""}</td>
+          <td><b>${esc(e.bookingNumber)}</b><span class="sub">${esc(e.name)} · ${e.paxCount} pax</span></td>
+          <td>${e.accessCard ? esc(e.accessCard) : '<span class="card-field"></span>'}</td>
+          <td>${esc(describe(e))}<span class="sub">${esc(bedsText(e))}</span></td>
+          <td>${esc(e.by ? e.by.name : "")}<span class="sub">${esc(e.by ? e.by.roleLabel : "")}</span></td>
+          <td class="amt ${cancel ? "neg" : ""}">${eur(e.amount, e.currency)}</td>
+        </tr>`;
+      }).join("");
+      const m = s.summary;
+      const day = new Date(s.generatedAt).toLocaleDateString("fr-FR", { dateStyle: "full" });
+      sheet.innerHTML = `
+        <div class="title-row">
+          <h1>État journalier des surclassements — recette de la traversée</h1>
+          <div class="refbox"><span>Référence de l'état</span><b>${esc(s.reference)}</b></div>
+        </div>
+        ${departureBlock(s.departure)}
+        <div class="meta">
+          <p><span>Date de l'état</span>${esc(day)}</p>
+          <p><span>Édité le</span>${esc(fmtDateTime(s.generatedAt))}</p>
+          <p><span>Édité par</span>${esc(me.name)} · ${esc(me.roleLabel)}</p>
+          <p><span>Traversée</span>${s.voyage.ended ? "terminée le " + esc(fmtDateTime(s.voyage.endedAt)) : "en cours / à venir"}</p>
+          <p><span>Commandant</span>${s.captain ? esc(s.captain) : '<span class="dots"></span>'}</p>
+          <p><span>Commissaire</span>${s.purser ? esc(s.purser) : '<span class="dots"></span>'}</p>
+        </div>
+        <div class="sums">
+          <div><b>${m.bookings}</b><span>Dossiers</span></div>
+          <div><b>${m.passengers}</b><span>Passagers</span></div>
+          <div><b>${m.checkedInPassengers}</b><span>Checked-in (non embarqués)</span></div>
+          <div><b>${m.embarkedPassengers}</b><span>Embarqués</span></div>
+          <div><b>${m.upgrades}</b><span>Surclassements</span></div>
+          <div><b>${m.freeChanges}</b><span>Changements gratuits (0 €)</span></div>
+          <div><b>${m.freeByMotive.GESTE_COMMERCIAL}</b><span>… geste commercial</span></div>
+          <div><b>${m.freeByMotive.CABINE_HORS_SERVICE}</b><span>… cabine hors service</span></div>
+          <div><b>${m.freeByMotive.VIP}</b><span>… passager VIP</span></div>
+          <div><b>${m.extraBeds}</b><span>Lits supplémentaires</span></div>
+          <div><b>${m.cancelledLines}</b><span>Lignes annulées</span></div>
+          <div><b>${s.activeUpgrades}</b><span>Surclassements en vigueur</span></div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Reçu (R) · date</th><th>Nature · motif</th><th>Dossier · passager</th><th>N° carte d'accès</th><th>Installation (initiale → nouvelle, lits)</th><th>Opérateur</th><th class="amt">Montant</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="8" class="empty">Aucune opération de surclassement pour cette traversée.</td></tr>'}</tbody>
+          <tfoot>
+            <tr><td colspan="7">Total des paiements</td><td class="amt">${eur(s.payments, s.currency)}</td></tr>
+            <tr><td colspan="7">Total des annulations</td><td class="amt neg">${eur(s.cancellations, s.currency)}</td></tr>
+            <tr class="total"><td colspan="7">RECETTE NETTE DE LA TRAVERSÉE</td><td class="amt">${eur(s.total, s.currency)}</td></tr>
+          </tfoot>
+        </table>
+        <div class="sigs">
+          <div class="sig"><div><h4>Le Commandant</h4><p>Nom et prénom : ${s.captain ? "<b>" + esc(s.captain) + "</b>" : '<span class="dots"></span>'}</p><p>Date :</p></div><p>Signature et cachet</p></div>
+          <div class="sig"><div><h4>Le Commissaire</h4><p>Nom et prénom : ${s.purser ? "<b>" + esc(s.purser) + "</b>" : '<span class="dots"></span>'}</p><p>Date :</p></div><p>Signature et cachet</p></div>
+        </div>`;
+    }).catch((e) => (sheet.innerHTML = e.status === 401 ? 'Connexion requise : <a href="/">ouvrez la page principale et connectez-vous</a>.' : e.status === 403 ? "Votre compte n'a pas l'opération « Éditer l'état journalier » : demandez-la à l'administrateur." : esc(e.message)));
+  </script>
+</body>
+</html>

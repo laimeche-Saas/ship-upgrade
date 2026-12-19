@@ -1,0 +1,8232 @@
+{
+ "departure": {
+  "id": "CRA-20261218-1900",
+  "company": "",
+  "route": "Marseille - Algiers",
+  "vessel": "Cracovia",
+  "shipCode": "CRA",
+  "departure": "2026-12-18T19:00",
+  "arrival": "2026-12-19T17:00",
+  "printedAt": "2026-12-18T22:45",
+  "captain": "",
+  "purser": ""
+ },
+ "categories": [
+  {
+   "code": "A2E",
+   "label": "Cabine extérieure 2 lits",
+   "beds": 2
+  },
+  {
+   "code": "A4E",
+   "label": "Cabine extérieure 4 lits",
+   "beds": 4
+  },
+  {
+   "code": "A6E",
+   "label": "Suite extérieure",
+   "beds": 2
+  },
+  {
+   "code": "B2I",
+   "label": "Cabine intérieure 2 lits",
+   "beds": 2
+  },
+  {
+   "code": "B4I",
+   "label": "Cabine intérieure 4 lits",
+   "beds": 4
+  },
+  {
+   "code": "PS",
+   "label": "Fauteuil Pullman",
+   "beds": 1
+  }
+ ],
+ "cabins": [
+  {
+   "id": "7000",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7000A",
+     "capacity": 1
+    },
+    {
+     "id": "7000B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7001",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7001A",
+     "capacity": 1
+    },
+    {
+     "id": "7001B",
+     "capacity": 1
+    },
+    {
+     "id": "7001C",
+     "capacity": 1
+    },
+    {
+     "id": "7001D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7002",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7002A",
+     "capacity": 1
+    },
+    {
+     "id": "7002B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7003",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7003A",
+     "capacity": 1
+    },
+    {
+     "id": "7003B",
+     "capacity": 1
+    },
+    {
+     "id": "7003C",
+     "capacity": 1
+    },
+    {
+     "id": "7003D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7004",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7004A",
+     "capacity": 1
+    },
+    {
+     "id": "7004B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7005",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7005A",
+     "capacity": 1
+    },
+    {
+     "id": "7005B",
+     "capacity": 1
+    },
+    {
+     "id": "7005C",
+     "capacity": 1
+    },
+    {
+     "id": "7005D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7006",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7006A",
+     "capacity": 1
+    },
+    {
+     "id": "7006B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7007",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7007A",
+     "capacity": 1
+    },
+    {
+     "id": "7007B",
+     "capacity": 1
+    },
+    {
+     "id": "7007C",
+     "capacity": 1
+    },
+    {
+     "id": "7007D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7008",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7008A",
+     "capacity": 1
+    },
+    {
+     "id": "7008B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7009",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7009A",
+     "capacity": 1
+    },
+    {
+     "id": "7009B",
+     "capacity": 1
+    },
+    {
+     "id": "7009C",
+     "capacity": 1
+    },
+    {
+     "id": "7009D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7010",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7010A",
+     "capacity": 1
+    },
+    {
+     "id": "7010B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7011",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7011A",
+     "capacity": 1
+    },
+    {
+     "id": "7011B",
+     "capacity": 1
+    },
+    {
+     "id": "7011C",
+     "capacity": 1
+    },
+    {
+     "id": "7011D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7012",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7012A",
+     "capacity": 1
+    },
+    {
+     "id": "7012B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7013",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7013A",
+     "capacity": 1
+    },
+    {
+     "id": "7013B",
+     "capacity": 1
+    },
+    {
+     "id": "7013C",
+     "capacity": 1
+    },
+    {
+     "id": "7013D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7014",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7014A",
+     "capacity": 1
+    },
+    {
+     "id": "7014B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7015",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7015A",
+     "capacity": 1
+    },
+    {
+     "id": "7015B",
+     "capacity": 1
+    },
+    {
+     "id": "7015C",
+     "capacity": 1
+    },
+    {
+     "id": "7015D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7016",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7016A",
+     "capacity": 1
+    },
+    {
+     "id": "7016B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7017",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7017A",
+     "capacity": 1
+    },
+    {
+     "id": "7017B",
+     "capacity": 1
+    },
+    {
+     "id": "7017C",
+     "capacity": 1
+    },
+    {
+     "id": "7017D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7018",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7018A",
+     "capacity": 1
+    },
+    {
+     "id": "7018B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7019",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7019A",
+     "capacity": 1
+    },
+    {
+     "id": "7019B",
+     "capacity": 1
+    },
+    {
+     "id": "7019C",
+     "capacity": 1
+    },
+    {
+     "id": "7019D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7020",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7020A",
+     "capacity": 1
+    },
+    {
+     "id": "7020B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7021",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7021A",
+     "capacity": 1
+    },
+    {
+     "id": "7021B",
+     "capacity": 1
+    },
+    {
+     "id": "7021C",
+     "capacity": 1
+    },
+    {
+     "id": "7021D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7022",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7022A",
+     "capacity": 1
+    },
+    {
+     "id": "7022B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7023",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7023A",
+     "capacity": 1
+    },
+    {
+     "id": "7023B",
+     "capacity": 1
+    },
+    {
+     "id": "7023C",
+     "capacity": 1
+    },
+    {
+     "id": "7023D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7024",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7024A",
+     "capacity": 1
+    },
+    {
+     "id": "7024B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7025",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7025A",
+     "capacity": 1
+    },
+    {
+     "id": "7025B",
+     "capacity": 1
+    },
+    {
+     "id": "7025C",
+     "capacity": 1
+    },
+    {
+     "id": "7025D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7026",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7026A",
+     "capacity": 1
+    },
+    {
+     "id": "7026B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7027",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7027A",
+     "capacity": 1
+    },
+    {
+     "id": "7027B",
+     "capacity": 1
+    },
+    {
+     "id": "7027C",
+     "capacity": 1
+    },
+    {
+     "id": "7027D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7028",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7028A",
+     "capacity": 1
+    },
+    {
+     "id": "7028B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7029",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7029A",
+     "capacity": 1
+    },
+    {
+     "id": "7029B",
+     "capacity": 1
+    },
+    {
+     "id": "7029C",
+     "capacity": 1
+    },
+    {
+     "id": "7029D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7030",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7030A",
+     "capacity": 1
+    },
+    {
+     "id": "7030B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7031",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7031A",
+     "capacity": 1
+    },
+    {
+     "id": "7031B",
+     "capacity": 1
+    },
+    {
+     "id": "7031C",
+     "capacity": 1
+    },
+    {
+     "id": "7031D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7032",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7032A",
+     "capacity": 1
+    },
+    {
+     "id": "7032B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7033",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7033A",
+     "capacity": 1
+    },
+    {
+     "id": "7033B",
+     "capacity": 1
+    },
+    {
+     "id": "7033C",
+     "capacity": 1
+    },
+    {
+     "id": "7033D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7034",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7034A",
+     "capacity": 1
+    },
+    {
+     "id": "7034B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7035",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7035A",
+     "capacity": 1
+    },
+    {
+     "id": "7035B",
+     "capacity": 1
+    },
+    {
+     "id": "7035C",
+     "capacity": 1
+    },
+    {
+     "id": "7035D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7036",
+   "category": "A2E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7036A",
+     "capacity": 1
+    },
+    {
+     "id": "7036B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7037",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7037A",
+     "capacity": 1
+    },
+    {
+     "id": "7037B",
+     "capacity": 1
+    },
+    {
+     "id": "7037C",
+     "capacity": 1
+    },
+    {
+     "id": "7037D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7038",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7038A",
+     "capacity": 1
+    },
+    {
+     "id": "7038B",
+     "capacity": 1
+    },
+    {
+     "id": "7038C",
+     "capacity": 1
+    },
+    {
+     "id": "7038D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7039",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7039A",
+     "capacity": 1
+    },
+    {
+     "id": "7039B",
+     "capacity": 1
+    },
+    {
+     "id": "7039C",
+     "capacity": 1
+    },
+    {
+     "id": "7039D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7040",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7040A",
+     "capacity": 1
+    },
+    {
+     "id": "7040B",
+     "capacity": 1
+    },
+    {
+     "id": "7040C",
+     "capacity": 1
+    },
+    {
+     "id": "7040D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7041",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7041A",
+     "capacity": 1
+    },
+    {
+     "id": "7041B",
+     "capacity": 1
+    },
+    {
+     "id": "7041C",
+     "capacity": 1
+    },
+    {
+     "id": "7041D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7042",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7042A",
+     "capacity": 1
+    },
+    {
+     "id": "7042B",
+     "capacity": 1
+    },
+    {
+     "id": "7042C",
+     "capacity": 1
+    },
+    {
+     "id": "7042D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7043",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7043A",
+     "capacity": 1
+    },
+    {
+     "id": "7043B",
+     "capacity": 1
+    },
+    {
+     "id": "7043C",
+     "capacity": 1
+    },
+    {
+     "id": "7043D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7044",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7044A",
+     "capacity": 1
+    },
+    {
+     "id": "7044B",
+     "capacity": 1
+    },
+    {
+     "id": "7044C",
+     "capacity": 1
+    },
+    {
+     "id": "7044D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7045",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7045A",
+     "capacity": 1
+    },
+    {
+     "id": "7045B",
+     "capacity": 1
+    },
+    {
+     "id": "7045C",
+     "capacity": 1
+    },
+    {
+     "id": "7045D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7046",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7046A",
+     "capacity": 1
+    },
+    {
+     "id": "7046B",
+     "capacity": 1
+    },
+    {
+     "id": "7046C",
+     "capacity": 1
+    },
+    {
+     "id": "7046D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7047",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7047A",
+     "capacity": 1
+    },
+    {
+     "id": "7047B",
+     "capacity": 1
+    },
+    {
+     "id": "7047C",
+     "capacity": 1
+    },
+    {
+     "id": "7047D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7048",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7048A",
+     "capacity": 1
+    },
+    {
+     "id": "7048B",
+     "capacity": 1
+    },
+    {
+     "id": "7048C",
+     "capacity": 1
+    },
+    {
+     "id": "7048D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7049",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7049A",
+     "capacity": 1
+    },
+    {
+     "id": "7049B",
+     "capacity": 1
+    },
+    {
+     "id": "7049C",
+     "capacity": 1
+    },
+    {
+     "id": "7049D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7050",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7050A",
+     "capacity": 1
+    },
+    {
+     "id": "7050B",
+     "capacity": 1
+    },
+    {
+     "id": "7050C",
+     "capacity": 1
+    },
+    {
+     "id": "7050D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7051",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7051A",
+     "capacity": 1
+    },
+    {
+     "id": "7051B",
+     "capacity": 1
+    },
+    {
+     "id": "7051C",
+     "capacity": 1
+    },
+    {
+     "id": "7051D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7052",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7052A",
+     "capacity": 1
+    },
+    {
+     "id": "7052B",
+     "capacity": 1
+    },
+    {
+     "id": "7052C",
+     "capacity": 1
+    },
+    {
+     "id": "7052D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7053",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7053A",
+     "capacity": 1
+    },
+    {
+     "id": "7053B",
+     "capacity": 1
+    },
+    {
+     "id": "7053C",
+     "capacity": 1
+    },
+    {
+     "id": "7053D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7054",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7054A",
+     "capacity": 1
+    },
+    {
+     "id": "7054B",
+     "capacity": 1
+    },
+    {
+     "id": "7054C",
+     "capacity": 1
+    },
+    {
+     "id": "7054D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7055",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7055A",
+     "capacity": 1
+    },
+    {
+     "id": "7055B",
+     "capacity": 1
+    },
+    {
+     "id": "7055C",
+     "capacity": 1
+    },
+    {
+     "id": "7055D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7056",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7056A",
+     "capacity": 1
+    },
+    {
+     "id": "7056B",
+     "capacity": 1
+    },
+    {
+     "id": "7056C",
+     "capacity": 1
+    },
+    {
+     "id": "7056D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7057",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7057A",
+     "capacity": 1
+    },
+    {
+     "id": "7057B",
+     "capacity": 1
+    },
+    {
+     "id": "7057C",
+     "capacity": 1
+    },
+    {
+     "id": "7057D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7058",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7058A",
+     "capacity": 1
+    },
+    {
+     "id": "7058B",
+     "capacity": 1
+    },
+    {
+     "id": "7058C",
+     "capacity": 1
+    },
+    {
+     "id": "7058D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7059",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7059A",
+     "capacity": 1
+    },
+    {
+     "id": "7059B",
+     "capacity": 1
+    },
+    {
+     "id": "7059C",
+     "capacity": 1
+    },
+    {
+     "id": "7059D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7060",
+   "category": "A4E",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7060A",
+     "capacity": 1
+    },
+    {
+     "id": "7060B",
+     "capacity": 1
+    },
+    {
+     "id": "7060C",
+     "capacity": 1
+    },
+    {
+     "id": "7060D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7103",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7103A",
+     "capacity": 1
+    },
+    {
+     "id": "7103B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7104",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7104A",
+     "capacity": 1
+    },
+    {
+     "id": "7104B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7105",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7105A",
+     "capacity": 1
+    },
+    {
+     "id": "7105B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7106",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7106A",
+     "capacity": 1
+    },
+    {
+     "id": "7106B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7107",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7107A",
+     "capacity": 1
+    },
+    {
+     "id": "7107B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7108",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7108A",
+     "capacity": 1
+    },
+    {
+     "id": "7108B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7109",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7109A",
+     "capacity": 1
+    },
+    {
+     "id": "7109B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7110",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7110A",
+     "capacity": 1
+    },
+    {
+     "id": "7110B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7111",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7111A",
+     "capacity": 1
+    },
+    {
+     "id": "7111B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7112",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7112A",
+     "capacity": 1
+    },
+    {
+     "id": "7112B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7113",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7113A",
+     "capacity": 1
+    },
+    {
+     "id": "7113B",
+     "capacity": 1
+    },
+    {
+     "id": "7113C",
+     "capacity": 1
+    },
+    {
+     "id": "7113D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7114",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7114A",
+     "capacity": 1
+    },
+    {
+     "id": "7114B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7115",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7115A",
+     "capacity": 1
+    },
+    {
+     "id": "7115B",
+     "capacity": 1
+    },
+    {
+     "id": "7115C",
+     "capacity": 1
+    },
+    {
+     "id": "7115D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7116",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7116A",
+     "capacity": 1
+    },
+    {
+     "id": "7116B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7117",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7117A",
+     "capacity": 1
+    },
+    {
+     "id": "7117B",
+     "capacity": 1
+    },
+    {
+     "id": "7117C",
+     "capacity": 1
+    },
+    {
+     "id": "7117D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7118",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7118A",
+     "capacity": 1
+    },
+    {
+     "id": "7118B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7119",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7119A",
+     "capacity": 1
+    },
+    {
+     "id": "7119B",
+     "capacity": 1
+    },
+    {
+     "id": "7119C",
+     "capacity": 1
+    },
+    {
+     "id": "7119D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7120",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7120A",
+     "capacity": 1
+    },
+    {
+     "id": "7120B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7121",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7121A",
+     "capacity": 1
+    },
+    {
+     "id": "7121B",
+     "capacity": 1
+    },
+    {
+     "id": "7121C",
+     "capacity": 1
+    },
+    {
+     "id": "7121D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7122",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7122A",
+     "capacity": 1
+    },
+    {
+     "id": "7122B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7123",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7123A",
+     "capacity": 1
+    },
+    {
+     "id": "7123B",
+     "capacity": 1
+    },
+    {
+     "id": "7123C",
+     "capacity": 1
+    },
+    {
+     "id": "7123D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7124",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7124A",
+     "capacity": 1
+    },
+    {
+     "id": "7124B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7125",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7125A",
+     "capacity": 1
+    },
+    {
+     "id": "7125B",
+     "capacity": 1
+    },
+    {
+     "id": "7125C",
+     "capacity": 1
+    },
+    {
+     "id": "7125D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7126",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7126A",
+     "capacity": 1
+    },
+    {
+     "id": "7126B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7127",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7127A",
+     "capacity": 1
+    },
+    {
+     "id": "7127B",
+     "capacity": 1
+    },
+    {
+     "id": "7127C",
+     "capacity": 1
+    },
+    {
+     "id": "7127D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7128",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7128A",
+     "capacity": 1
+    },
+    {
+     "id": "7128B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7129",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7129A",
+     "capacity": 1
+    },
+    {
+     "id": "7129B",
+     "capacity": 1
+    },
+    {
+     "id": "7129C",
+     "capacity": 1
+    },
+    {
+     "id": "7129D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7130",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7130A",
+     "capacity": 1
+    },
+    {
+     "id": "7130B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7131",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7131A",
+     "capacity": 1
+    },
+    {
+     "id": "7131B",
+     "capacity": 1
+    },
+    {
+     "id": "7131C",
+     "capacity": 1
+    },
+    {
+     "id": "7131D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7132",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7132A",
+     "capacity": 1
+    },
+    {
+     "id": "7132B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7133",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7133A",
+     "capacity": 1
+    },
+    {
+     "id": "7133B",
+     "capacity": 1
+    },
+    {
+     "id": "7133C",
+     "capacity": 1
+    },
+    {
+     "id": "7133D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7134",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7134A",
+     "capacity": 1
+    },
+    {
+     "id": "7134B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7135",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7135A",
+     "capacity": 1
+    },
+    {
+     "id": "7135B",
+     "capacity": 1
+    },
+    {
+     "id": "7135C",
+     "capacity": 1
+    },
+    {
+     "id": "7135D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7136",
+   "category": "B2I",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7136A",
+     "capacity": 1
+    },
+    {
+     "id": "7136B",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7137",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7137A",
+     "capacity": 1
+    },
+    {
+     "id": "7137B",
+     "capacity": 1
+    },
+    {
+     "id": "7137C",
+     "capacity": 1
+    },
+    {
+     "id": "7137D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7138",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7138A",
+     "capacity": 1
+    },
+    {
+     "id": "7138B",
+     "capacity": 1
+    },
+    {
+     "id": "7138C",
+     "capacity": 1
+    },
+    {
+     "id": "7138D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7139",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7139A",
+     "capacity": 1
+    },
+    {
+     "id": "7139B",
+     "capacity": 1
+    },
+    {
+     "id": "7139C",
+     "capacity": 1
+    },
+    {
+     "id": "7139D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7140",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7140A",
+     "capacity": 1
+    },
+    {
+     "id": "7140B",
+     "capacity": 1
+    },
+    {
+     "id": "7140C",
+     "capacity": 1
+    },
+    {
+     "id": "7140D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7141",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7141A",
+     "capacity": 1
+    },
+    {
+     "id": "7141B",
+     "capacity": 1
+    },
+    {
+     "id": "7141C",
+     "capacity": 1
+    },
+    {
+     "id": "7141D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7142",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7142A",
+     "capacity": 1
+    },
+    {
+     "id": "7142B",
+     "capacity": 1
+    },
+    {
+     "id": "7142C",
+     "capacity": 1
+    },
+    {
+     "id": "7142D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7143",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7143A",
+     "capacity": 1
+    },
+    {
+     "id": "7143B",
+     "capacity": 1
+    },
+    {
+     "id": "7143C",
+     "capacity": 1
+    },
+    {
+     "id": "7143D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7144",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7144A",
+     "capacity": 1
+    },
+    {
+     "id": "7144B",
+     "capacity": 1
+    },
+    {
+     "id": "7144C",
+     "capacity": 1
+    },
+    {
+     "id": "7144D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7145",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7145A",
+     "capacity": 1
+    },
+    {
+     "id": "7145B",
+     "capacity": 1
+    },
+    {
+     "id": "7145C",
+     "capacity": 1
+    },
+    {
+     "id": "7145D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7146",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7146A",
+     "capacity": 1
+    },
+    {
+     "id": "7146B",
+     "capacity": 1
+    },
+    {
+     "id": "7146C",
+     "capacity": 1
+    },
+    {
+     "id": "7146D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7147",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7147A",
+     "capacity": 1
+    },
+    {
+     "id": "7147B",
+     "capacity": 1
+    },
+    {
+     "id": "7147C",
+     "capacity": 1
+    },
+    {
+     "id": "7147D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7148",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7148A",
+     "capacity": 1
+    },
+    {
+     "id": "7148B",
+     "capacity": 1
+    },
+    {
+     "id": "7148C",
+     "capacity": 1
+    },
+    {
+     "id": "7148D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7149",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7149A",
+     "capacity": 1
+    },
+    {
+     "id": "7149B",
+     "capacity": 1
+    },
+    {
+     "id": "7149C",
+     "capacity": 1
+    },
+    {
+     "id": "7149D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7150",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7150A",
+     "capacity": 1
+    },
+    {
+     "id": "7150B",
+     "capacity": 1
+    },
+    {
+     "id": "7150C",
+     "capacity": 1
+    },
+    {
+     "id": "7150D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7151",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7151A",
+     "capacity": 1
+    },
+    {
+     "id": "7151B",
+     "capacity": 1
+    },
+    {
+     "id": "7151C",
+     "capacity": 1
+    },
+    {
+     "id": "7151D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7152",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7152A",
+     "capacity": 1
+    },
+    {
+     "id": "7152B",
+     "capacity": 1
+    },
+    {
+     "id": "7152C",
+     "capacity": 1
+    },
+    {
+     "id": "7152D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7153",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7153A",
+     "capacity": 1
+    },
+    {
+     "id": "7153B",
+     "capacity": 1
+    },
+    {
+     "id": "7153C",
+     "capacity": 1
+    },
+    {
+     "id": "7153D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7154",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7154A",
+     "capacity": 1
+    },
+    {
+     "id": "7154B",
+     "capacity": 1
+    },
+    {
+     "id": "7154C",
+     "capacity": 1
+    },
+    {
+     "id": "7154D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7155",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7155A",
+     "capacity": 1
+    },
+    {
+     "id": "7155B",
+     "capacity": 1
+    },
+    {
+     "id": "7155C",
+     "capacity": 1
+    },
+    {
+     "id": "7155D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7156",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7156A",
+     "capacity": 1
+    },
+    {
+     "id": "7156B",
+     "capacity": 1
+    },
+    {
+     "id": "7156C",
+     "capacity": 1
+    },
+    {
+     "id": "7156D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7157",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "7157A",
+     "capacity": 1
+    },
+    {
+     "id": "7157B",
+     "capacity": 1
+    },
+    {
+     "id": "7157C",
+     "capacity": 1
+    },
+    {
+     "id": "7157D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "7158",
+   "category": "B4I",
+   "persons": 4,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "7158A",
+     "capacity": 1
+    },
+    {
+     "id": "7158B",
+     "capacity": 1
+    },
+    {
+     "id": "7158C",
+     "capacity": 1
+    },
+    {
+     "id": "7158D",
+     "capacity": 1
+    }
+   ]
+  },
+  {
+   "id": "CC01",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC01",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC02",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC02",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC03",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC03",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC04",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC04",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC05",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC05",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC06",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC06",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC07",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC07",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC08",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC08",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC09",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC09",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC10",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC10",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC11",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC11",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC12",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC12",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC13",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC13",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC14",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC14",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC15",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC15",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC16",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC16",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC17",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC17",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC18",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC18",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC19",
+   "category": "PS",
+   "persons": 1,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "CC19",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC20",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC20",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC21",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC21",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC22",
+   "category": "PS",
+   "persons": 1,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "CC22",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC23",
+   "category": "PS",
+   "persons": 1,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "CC23",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CC24",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CC24",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD01",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD01",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD02",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD02",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD03",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD03",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD04",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD04",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD05",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD05",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD06",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD06",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD07",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD07",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD08",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD08",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD09",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD09",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD10",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD10",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD11",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD11",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD12",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD12",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD13",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD13",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CD14",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CD14",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG01",
+   "category": "PS",
+   "persons": 1,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "CG01",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG02",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG02",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG03",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG03",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG04",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG04",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG05",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG05",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG06",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG06",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG07",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG07",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG08",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG08",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG09",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG09",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG10",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG10",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG11",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG11",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG12",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG12",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG13",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG13",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "CG14",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "CG14",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC01",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC01",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC02",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC02",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC03",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC03",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC04",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC04",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC05",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC05",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC06",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC06",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC07",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC07",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC08",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC08",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC09",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC09",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC10",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC10",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC11",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC11",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC12",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC12",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC13",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC13",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC14",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC14",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC15",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC15",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC16",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC16",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC17",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC17",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC18",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC18",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC19",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC19",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC20",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC20",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC21",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC21",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC22",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC22",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC23",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC23",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GC24",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GC24",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD01",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD01",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD02",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD02",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD03",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD03",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD04",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD04",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD05",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD05",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD06",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD06",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD07",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD07",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD08",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD08",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD09",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD09",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD10",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD10",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD11",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD11",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD12",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD12",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD13",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD13",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GD14",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GD14",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG01",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG01",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG02",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG02",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG03",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG03",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG04",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG04",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG05",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG05",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG06",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG06",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG07",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG07",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG08",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG08",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG09",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG09",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG10",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG10",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG11",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG11",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG12",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG12",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG13",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG13",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "GG14",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "GG14",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC01",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC01",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC02",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC02",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC03",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC03",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC04",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC04",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC05",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC05",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC06",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC06",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC07",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC07",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC08",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC08",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC09",
+   "category": "PS",
+   "persons": 1,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "MC09",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC10",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC10",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC11",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC11",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC12",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC12",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC13",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC13",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC14",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC14",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC15",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC15",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC16",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC16",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC17",
+   "category": "PS",
+   "persons": 1,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "MC17",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC18",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC18",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC19",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC19",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC20",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC20",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC21",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC21",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC22",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC22",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC23",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC23",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MC24",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MC24",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD01",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD01",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD02",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD02",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD03",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD03",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD04",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD04",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD05",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD05",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD06",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD06",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD07",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD07",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD08",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD08",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD09",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD09",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "MD10",
+   "category": "PS",
+   "persons": 1,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "MD10",
+     "capacity": 1,
+     "label": "fauteuil"
+    }
+   ]
+  },
+  {
+   "id": "O1",
+   "category": "A6E",
+   "persons": 2,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "O1A",
+     "capacity": 2,
+     "label": "grand lit"
+    }
+   ]
+  },
+  {
+   "id": "O2",
+   "category": "A6E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "O2A",
+     "capacity": 2,
+     "label": "grand lit"
+    }
+   ]
+  },
+  {
+   "id": "P1",
+   "category": "A6E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "P1A",
+     "capacity": 2,
+     "label": "grand lit"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "category": "A6E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "P2A",
+     "capacity": 2,
+     "label": "grand lit"
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "category": "A6E",
+   "persons": 2,
+   "inferred": true,
+   "beds": [
+    {
+     "id": "P3A",
+     "capacity": 2,
+     "label": "grand lit"
+    }
+   ]
+  },
+  {
+   "id": "P4",
+   "category": "A6E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "P4A",
+     "capacity": 2,
+     "label": "grand lit"
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "category": "A6E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "P5A",
+     "capacity": 2,
+     "label": "grand lit"
+    }
+   ]
+  },
+  {
+   "id": "P6",
+   "category": "A6E",
+   "persons": 2,
+   "inferred": false,
+   "beds": [
+    {
+     "id": "P6A",
+     "capacity": 2,
+     "label": "grand lit"
+    }
+   ]
+  }
+ ],
+ "bookings": [
+  {
+   "bookingNumber": "262150",
+   "name": "BOUCHAALA DJAMEL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7000A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "251288",
+   "name": "BRAOUIG FOUAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7001A"
+    },
+    {
+     "n": 2,
+     "bedId": "MD04"
+    },
+    {
+     "n": 3,
+     "bedId": "MD05"
+    },
+    {
+     "n": 4,
+     "bedId": "MD06"
+    },
+    {
+     "n": 5,
+     "bedId": "MD07"
+    },
+    {
+     "n": 6,
+     "bedId": "MD08"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "215138",
+   "name": "ZERARI MOHAMED EL AMINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7002A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "262148",
+   "name": "SOUICI RABAH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7003A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "271402",
+   "name": "DADOUNE SOFIANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7003B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307841",
+   "name": "BOUGHAZI ABDERRAHIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7003C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308057",
+   "name": "SALAH EDDINE DRIAS",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7003D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "283879",
+   "name": "HOUCINE TAIBI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7004A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "285240",
+   "name": "BOUCHAREB NOUREDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7005A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "226535",
+   "name": "NOUREDDINE FELLAHI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7006A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "290609",
+   "name": "NAVIMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7006B"
+    },
+    {
+     "n": 2,
+     "bedId": "MC14"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "293179",
+   "name": "MELLAH ABDENOUR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7007A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301027",
+   "name": "ZEMMOURI MOURAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7008A"
+    },
+    {
+     "n": 2,
+     "bedId": "7020B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "208768",
+   "name": "BENMOUNA BELKACEM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7009A"
+    },
+    {
+     "n": 2,
+     "bedId": "7053A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "268836",
+   "name": "CHAIB AMINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7009B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "295509",
+   "name": "FOUZI HAMIDOUCHE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7009C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307141",
+   "name": "MOHAMED ABDELWAHED DAYAMITA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7009D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "295183",
+   "name": "TAHRI TAHAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7010A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303595",
+   "name": "AIT IDIR SAMY",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7011A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "297365",
+   "name": "AL KHABAZ MOHAMED ADIB",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7012A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304126",
+   "name": "BELHOCINE KHALED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7013A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304736",
+   "name": "DOUKHA AMIROUCHE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7013B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304739",
+   "name": "LETLAT SAMIR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7013C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304743",
+   "name": "BEKHAITI BOUAZA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7013D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "295905",
+   "name": "REKBI RACHID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7014A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314294",
+   "name": "NAHASSIA ABDESSETAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7014B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304745",
+   "name": "TOUADI HACENE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7015A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304748",
+   "name": "SENOUSSI ZINE EDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7015B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304763",
+   "name": "BEHLOULI YAHIA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7015C"
+    },
+    {
+     "n": 2,
+     "bedId": "7130B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304913",
+   "name": "HAMZA KARA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7015D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "283572",
+   "name": "OMAR BAKHOUKH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7016A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "295213",
+   "name": "KARA MOHAMED BILLEL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7016B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304926",
+   "name": "MEDJAHDI CHAKIB",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7017A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305253",
+   "name": "MESLI ABDELMADJID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7017B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305255",
+   "name": "BENHABSA HIDAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7017C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308055",
+   "name": "BELHOULA FOUAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7017D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "297985",
+   "name": "SENOUCIBRIKSI FOUAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7018A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305259",
+   "name": "MAHIEDDINE BENZIANE MOUHAMMAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7019A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305294",
+   "name": "BOUACHE MALEK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7019B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305295",
+   "name": "BELKHELOUAT HAMZA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7019C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305296",
+   "name": "HAMERAS ABDALLAH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7019D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300990",
+   "name": "MENAD DJELLOUL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7020A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "290190",
+   "name": "RAYAN BENNACEUR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7021A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305297",
+   "name": "DJABER BENYOUCEF",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7021B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305299",
+   "name": "MOULOUED REDHOUANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7021C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305597",
+   "name": "KHARROUBI MOKHTARI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7021D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300316",
+   "name": "TOURQUI SAYAH ISLAM EDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7022A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300319",
+   "name": "BOUAOUICHE SALIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7022B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307818",
+   "name": "NOUIOUA LASSAAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7023A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307853",
+   "name": "ZOUBIR DJAMAL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7023B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308161",
+   "name": "NAIT SADI NOR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7023C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308185",
+   "name": "ACHOURI ABDENOUR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7023D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301273",
+   "name": "SMAINE MOHAMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7024A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308200",
+   "name": "CHAOUI SALAH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7025A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301086",
+   "name": "MOHAMED ABDELKRIM LARACHICHE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7026A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301654",
+   "name": "HADJI IBRAHIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7026B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308174",
+   "name": "LAIB ABDELOUAHED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7027A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301384",
+   "name": "GUEZZI RAMZI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7028A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307906",
+   "name": "ZAROUK FERHAT",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7029A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301809",
+   "name": "CHIBOUT MOHAMED AMINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7030A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304525",
+   "name": "BOUMENDJEL RADIA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7031A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307000",
+   "name": "NADIA MANSOUR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7031B"
+    },
+    {
+     "n": 2,
+     "bedId": "7047A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "315455",
+   "name": "TAZERAC CHRISTELLE SONIA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7031C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "302211",
+   "name": "HADJ-AISSA ZEHOR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7032A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307925",
+   "name": "SEOUDI ADLANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7033A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308031",
+   "name": "BENKOUAR MERIEM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7035A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "264814",
+   "name": "AMELSI KHELIFA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7036A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306164",
+   "name": "LAMMAMRI MOHAMED ABDERAHMANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7038A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306286",
+   "name": "MALOU DJAMEL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7038B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307943",
+   "name": "HALOULOU DJALAL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7038C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308104",
+   "name": "MORTEТ ABDALLAH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7038D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308173",
+   "name": "AZOUANI EP YAKOUBI OUIZA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7039A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308040",
+   "name": "HAMRIT HASSEN",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7041A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308076",
+   "name": "ZIDANE DJILALI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7042A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306380",
+   "name": "HASSEN REDDAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7044A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307988",
+   "name": "BELKADI MOHAMED ELSEGHIR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7044B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308148",
+   "name": "FETHI BENBAKHTA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7044C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "313391",
+   "name": "MARABET SOFIANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7044D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306860",
+   "name": "SLIMANI AHMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7045A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307827",
+   "name": "SLIMANI OMAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7045B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307852",
+   "name": "GUETOUN HAMZA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7045C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308108",
+   "name": "KACEL MALEK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7045D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303982",
+   "name": "TOBAL MOHAMED SALAH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7046A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308038",
+   "name": "NOURDDINE LOUIFI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7046B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308043",
+   "name": "KOUSSAILA ZIDANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7046C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308127",
+   "name": "SOFIANE FOUADLA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7046D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308059",
+   "name": "NOURDINE BOUBATA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7047B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307805",
+   "name": "BENSACI MOHAMMED OTMANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7048A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307813",
+   "name": "BENYAKOUB MAHIEDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7048B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307933",
+   "name": "SI HAMDA FAYCAL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7048C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "313844",
+   "name": "LAIDI NASSIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7048D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "282186",
+   "name": "ALI BELKHIR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7049A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "283259",
+   "name": "TIMSIT ABDELKRIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7049B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "284802",
+   "name": "RABAH MOHAMMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7049C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "298599",
+   "name": "MEHDI TENAFER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7049D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "302497",
+   "name": "DOUDAH MOHAMED EL AMINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7050A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303459",
+   "name": "WALID BOUTAIBA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7050B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303813",
+   "name": "IDRISS BOUKEHIL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7050C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304034",
+   "name": "GUETTARI KHELIFA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7050D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305756",
+   "name": "LAKHNECHE MOHAMMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7051A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307850",
+   "name": "BOUAFFAD HOCINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7051B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308169",
+   "name": "YOUCEF NIATI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7051C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308297",
+   "name": "MOHAMMED CHAFI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7051D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "284612",
+   "name": "BOUGUNOUCH ZAHREDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7052A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307897",
+   "name": "RALI MOSTEFA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7052B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311830",
+   "name": "BOUKERMA BOUALEM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7052C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311839",
+   "name": "TCHOUK MOUSSA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7052D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307118",
+   "name": "ABDELDJALLIL BENHAOUA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7054A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307969",
+   "name": "AREZKI KARIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7054B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307977",
+   "name": "MEBARKI MASSINISSA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7054C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307989",
+   "name": "EZZIANE ANIS",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7054D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300871",
+   "name": "ZEMMIT HASAN",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7055A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307707",
+   "name": "ERIC,JACQUES,MAURICE STANCZAK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7055B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307992",
+   "name": "BENFERHAT YOUCEF AMINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7055C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314291",
+   "name": "TAIEB ERRAHMANI ABDELKADER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7055D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307826",
+   "name": "TAHAR MEZEDDEK KHELIFA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7056A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307847",
+   "name": "GUENTAS SAID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7056B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307848",
+   "name": "IZZA MUSTAPHA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7056C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307958",
+   "name": "YEZZA YEKHLEF",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7056D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307910",
+   "name": "FERDJALLAH SOUFIANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7058A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307921",
+   "name": "MATELA ABDELLAH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7058B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308051",
+   "name": "BAHA EDDINE BOUNAAMA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7058C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308094",
+   "name": "BOUKORTT HASSANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7058D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306705",
+   "name": "BALLOUL ABDELKADER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7060A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307835",
+   "name": "HAMADI AISSA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7060B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307941",
+   "name": "LAHRACH MOHAMED OUATIQ",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7060C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308098",
+   "name": "ACHOUR TABTI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7060D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "278744",
+   "name": "SAOULI MOHAMED AYMENE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7103A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "200756",
+   "name": "HAMID BELIOUZ",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7104A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "270317",
+   "name": "TOUAT MALIK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7105A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "270354",
+   "name": "BOUARABA OMAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7106A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "242492",
+   "name": "KOUCHKAR MOKHTAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7107A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "297298",
+   "name": "DOUMA BOUTHIBA RABIE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7107B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "282027",
+   "name": "MECHRI NOUREDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7108A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "282614",
+   "name": "MADANI YAKOUB",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7109A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "282854",
+   "name": "DJAMEL CHAIB",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7110A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "283438",
+   "name": "MELLAH MOHAMED NAZIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7111A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "284100",
+   "name": "ZAHMOUL ABDELOUAHAB",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7112A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "286080",
+   "name": "DJARER MOHAMMED ELAMIN",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7112B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "288391",
+   "name": "BOULAFRAD FATEH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7113A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "285788",
+   "name": "BOUSSABA AMINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7114A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311352",
+   "name": "SALHI ABDERREZAK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7115A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "289891",
+   "name": "MOUKKES RACHID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7116A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306536",
+   "name": "MOUNIR ZIANI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7117A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "286703",
+   "name": "MAAZIZ TAREK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7118A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "288174",
+   "name": "ZITOUN MUSTAPHA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7118B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "265948",
+   "name": "IBRAHIM HAMIDI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7119A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "282819",
+   "name": "ABDELATIF SAHNOUNE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7119B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "285903",
+   "name": "DJEDAI TOUFIK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7119C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "285974",
+   "name": "BOUCEBHA BOUABDELLAH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7119D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "289948",
+   "name": "NAVIMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7120A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "287674",
+   "name": "ZOUAOUI BRAHIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7121A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "288185",
+   "name": "MOHAMED ALLOU",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7121B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "291847",
+   "name": "MUSTAPHA KAMEL BENBRAHIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7121C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "293927",
+   "name": "CHEKIRINE MOHAMED RIADHABDELKADER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7121D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "309304",
+   "name": "HACHED NABIL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7122A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311024",
+   "name": "BOUMAZA MOHAMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7122B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307472",
+   "name": "KHALED REZOUG ZOUGHLACHE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7123A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "296904",
+   "name": "BENAMROUCHE BILAL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7125A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "290615",
+   "name": "MEDDAH MAAMAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7126A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "298766",
+   "name": "CHATRA FOUAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7127A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "299245",
+   "name": "BOUSHABA AHMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7127B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300535",
+   "name": "CHATRA RAYAN",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7127C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301221",
+   "name": "IMEDEDDINE BELMOUSSAOUI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7127D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "302323",
+   "name": "MEDJAHED DJAMAL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7129A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "293485",
+   "name": "MAOUI AMEL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7130A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "302416",
+   "name": "CHARTAOUI HICHEM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7131A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "299042",
+   "name": "MEHIDI ALI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7132A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303850",
+   "name": "ADEL LOUNIS",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7133A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300166",
+   "name": "SADALLAH MOHAMMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7134A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "172794",
+   "name": "MISSOUM ABDELKADER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7135A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "271351",
+   "name": "MEKKI ABDELNACER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7135B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307062",
+   "name": "BENSABER MILOUD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7135C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307587",
+   "name": "BOURAYA MAHMOUD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7135D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300355",
+   "name": "BAHLOUL WALID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7136A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306474",
+   "name": "SMATI REDA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7137A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304308",
+   "name": "HADDAD RADHOUANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7138A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304526",
+   "name": "TSOULAL BILAL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7139A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304533",
+   "name": "TSOULAL FODHIL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7139B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304647",
+   "name": "KAMELEDDINE HOUARI MERSALI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7139C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300301",
+   "name": "KORTAS ABDENOUR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7140A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304998",
+   "name": "MUSTAPHA BENCHOUKA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7140B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305118",
+   "name": "BACHIR ALI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7140C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305648",
+   "name": "ADEL BOUSAIDI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7140D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305552",
+   "name": "ZEBOUCHI FAYCAL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7141A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305667",
+   "name": "MAHMOUDI HEMZA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7142A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307121",
+   "name": "MOHAMED AMINE SAKHRAOUI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7142B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307163",
+   "name": "ABDERRAHMANE AOUFFEN",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7142C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307540",
+   "name": "LABDI ILYAS",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7142D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305827",
+   "name": "TAYEB AHCENE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7143A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306050",
+   "name": "LAHOUALI SAMIA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7144A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306163",
+   "name": "SAMIR LATTARI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7145A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306986",
+   "name": "LOUNIS CHIKH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7146A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307481",
+   "name": "DJELAD AHMED ISSAM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7147A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308637",
+   "name": "AOUINA ABDELRRAOUF",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7148A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "313537",
+   "name": "MAHIOUS HOUSSAIM-EDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7148B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "313558",
+   "name": "HAMZA MERZAK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7148C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "315247",
+   "name": "BELARBI AZZEDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7148D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308381",
+   "name": "CHAKER ARGOUB",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7149A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "294999",
+   "name": "TARIK TOUDERT",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7150A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "295325",
+   "name": "DAOUD LALLOUANI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7150B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "295533",
+   "name": "BILLLEL BELLABIOD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7150C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "297651",
+   "name": "BAKHTAOUI HADJ",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7150D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307484",
+   "name": "HAMAD BELMEHEL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7151A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308640",
+   "name": "SMAHI MOHAMMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7151B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308826",
+   "name": "MOHAMED EL AMINE SELLOUM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7151C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "315101",
+   "name": "FENNOUH SID ALI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7151D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301291",
+   "name": "CHEBBOUT SOFIANE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7152A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301385",
+   "name": "KAABECHE DJABER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7152B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "302312",
+   "name": "SAIDI MOHAMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7152C"
+    },
+    {
+     "n": 2,
+     "bedId": "7152D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307103",
+   "name": "ZIANE ABOU BAKR SEDDIK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7154A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307665",
+   "name": "CHORFI SALIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7154B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308294",
+   "name": "AHMED OUENDI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7154C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "310267",
+   "name": "CHERIF ZAHAR DJAMEL EDDINE M",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7154D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314323",
+   "name": "GUERRIB MASSENSEN",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7156A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "315015",
+   "name": "MOHAMMED ZERROUKI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7156B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "204992",
+   "name": "KHATIBI ALI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7158A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "273139",
+   "name": "ABDELHAFID MOHAMED BENMEFISSA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7158B"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "298714",
+   "name": "GOUDJILI HAMOU",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7158C"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303507",
+   "name": "RACHID MOKHTARI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "7158D"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "282944",
+   "name": "MORCELY LAREDJ BOUALEM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC01"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "251895",
+   "name": "SOUAD KAIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC02"
+    },
+    {
+     "n": 2,
+     "bedId": "CC03"
+    },
+    {
+     "n": 3,
+     "bedId": "CC04"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "274854",
+   "name": "ZERGUINE RIDA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC05"
+    },
+    {
+     "n": 2,
+     "bedId": "CC06"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "278849",
+   "name": "DEGHICHE MOURAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC07"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "283022",
+   "name": "BENHAMOUDA FEGHOUL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC08"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "284513",
+   "name": "BELMAHDI MOKHTAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC09"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "281470",
+   "name": "CHEBOUB AHMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC10"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "285084",
+   "name": "MISBAH BELBAGRA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC11"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "285092",
+   "name": "MOHAMMED BOURADI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC12"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "285630",
+   "name": "MESSAOUD KHELIFA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC13"
+    },
+    {
+     "n": 2,
+     "bedId": "CC14"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "293811",
+   "name": "DJAMI KHEDDIM YETTOU ABDELKADER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC15"
+    },
+    {
+     "n": 2,
+     "bedId": "CC16"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "295690",
+   "name": "ZOUAK ZAKARIA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC17"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303435",
+   "name": "DIFALLAH AHMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC18"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "296870",
+   "name": "LYES KASMI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC20"
+    },
+    {
+     "n": 2,
+     "bedId": "CC21"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "299247",
+   "name": "ALI KHIREDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CC24"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300261",
+   "name": "MERAKCHA HICHAM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD01"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300766",
+   "name": "BELOUNIS MOHAMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD02"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300852",
+   "name": "MOKRANE MOHAMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD03"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "300864",
+   "name": "MACHEMACHI KARIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD04"
+    },
+    {
+     "n": 2,
+     "bedId": "CD05"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "301074",
+   "name": "AMRAN FARID BOUMEDIENE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD06"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "294788",
+   "name": "AISSAOUI FETHI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD07"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "302257",
+   "name": "ELAHOUEL HAMZA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD08"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "302605",
+   "name": "ILIAS HORIBI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD09"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303154",
+   "name": "MALOUM LAAZIZ",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD10"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "303933",
+   "name": "MEDJAHED ABED EL MAOULA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD11"
+    },
+    {
+     "n": 2,
+     "bedId": "CD12"
+    },
+    {
+     "n": 3,
+     "bedId": "CD13"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304246",
+   "name": "BOUKERKER EL OUALID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CD14"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304266",
+   "name": "ZIANE FERHAT ABBES",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG02"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "304562",
+   "name": "MADAOUI AZIZ",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG03"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305123",
+   "name": "MOHAMMED REMILI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG04"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "305715",
+   "name": "AMEUR ZAIMECHE BADEREDDINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG05"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "309272",
+   "name": "BELHOUARI SAMIR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG06"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307625",
+   "name": "TEHAMI YOUCEF",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG07"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311237",
+   "name": "HAISSI DJILALI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG08"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308091",
+   "name": "BABACI RACHID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG09"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311735",
+   "name": "FADENE KACI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG10"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308321",
+   "name": "MOHAMMED BENSAIDI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG11"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307845",
+   "name": "KHABABA LAMRI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG12"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308080",
+   "name": "LOUNAS ELHOCINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "CG13"
+    },
+    {
+     "n": 2,
+     "bedId": "CG14"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "312034",
+   "name": "BOUKEZOULA SAAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC01"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311878",
+   "name": "LOUAGUENOUNI RACHID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC02"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "295007",
+   "name": "GRIBI HADJ MOHAMMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC03"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307541",
+   "name": "DJAMEL ABOUD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC04"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308319",
+   "name": "SMAIL MAMECHE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC05"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308570",
+   "name": "HADJ MOHAMED BELAYACHI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC06"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "309843",
+   "name": "MAHDID AISSA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC07"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "310550",
+   "name": "THAMEUR BOUATTIA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC08"
+    },
+    {
+     "n": 2,
+     "bedId": "GC09"
+    },
+    {
+     "n": 3,
+     "bedId": "GC10"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311447",
+   "name": "DJEDDAR ABDELMADJID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC11"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311351",
+   "name": "GUENDOUZI MOSTEFA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC12"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308820",
+   "name": "DERDOUM BEKADDOUR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC13"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311463",
+   "name": "TEBBICHE KADDOUR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC14"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308769",
+   "name": "MUSTAPHA GHARBI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC15"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314543",
+   "name": "HACINE MOUNIR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC16"
+    },
+    {
+     "n": 2,
+     "bedId": "GC17"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311365",
+   "name": "HAMMOU ABDERREZAK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC18"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308561",
+   "name": "OUAKOUAK SID AHMED AMINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC19"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308738",
+   "name": "FARID ZMIRI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC20"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308472",
+   "name": "LAIB ALLAOUA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC21"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308655",
+   "name": "MOHAMED HADJ SEYD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC22"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308365",
+   "name": "RAHICHE CHOUKRI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC23"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314029",
+   "name": "FERRADJ MOSTEFA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GC24"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308842",
+   "name": "NAFA NECER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD01"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "309836",
+   "name": "MESSAS ISRA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD02"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314809",
+   "name": "AL MANESBA ABDELAZIZ",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD03"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "312065",
+   "name": "SALHI ABDELKADER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD04"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308393",
+   "name": "AMOURA KARIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD05"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308397",
+   "name": "CHABBI ILYAS",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD06"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "306149",
+   "name": "HEMITTI SAMIR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD07"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308313",
+   "name": "DALLI RAZIK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD08"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308322",
+   "name": "MOHAMMED ZERAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD09"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314819",
+   "name": "ALOUACHE YOUCEF",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD10"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314763",
+   "name": "SAIDI ZOUBIR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD11"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314798",
+   "name": "BOUNOUH RAFIK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD12"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311797",
+   "name": "LACHTER KAMEL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD13"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311318",
+   "name": "AMMOUCHI LYES",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GD14"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311699",
+   "name": "RAI MOHAMED AMINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG01"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314547",
+   "name": "NOUARI YOUCEF",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG02"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314464",
+   "name": "KHALFA MOHAMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG03"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "310854",
+   "name": "HAFSI CHOUKRI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG04"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308323",
+   "name": "MOUSSI KARIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG05"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308210",
+   "name": "ATALLAH NABIL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG06"
+    },
+    {
+     "n": 2,
+     "bedId": "GG07"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314416",
+   "name": "MECHRI HOUCINE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG08"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311981",
+   "name": "KENNICHE FAHIMA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG09"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308603",
+   "name": "SADEDDINE MENAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG10"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307591",
+   "name": "HADJ-MOHAMMED ABDELHALIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG11"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "312217",
+   "name": "HADJ MOHAMMED MOURAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG12"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308369",
+   "name": "ALI HADOUD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG13"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308093",
+   "name": "YAHIAOUI NABIL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "GG14"
+    },
+    {
+     "n": 2,
+     "bedId": "MC01"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314283",
+   "name": "MOHAMED IMAD SENOUCI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC02"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "312742",
+   "name": "KARTOBI CHAFIA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC03"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308487",
+   "name": "CHAABANI MOURAD",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC04"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308433",
+   "name": "MOHAMMED SEGHIR BENMOUSSAT",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC05"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311128",
+   "name": "BENMOUSSAT ANFAL",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC06"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "309949",
+   "name": "BOULAA HACENE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC07"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308383",
+   "name": "CHIBAH SAMIR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC08"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "310194",
+   "name": "AZZEDDINE KADDECHE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC10"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308248",
+   "name": "LALEG LAID",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC11"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308710",
+   "name": "ROUANE HOUARI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC12"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308298",
+   "name": "MOHAMMED MAGHDOUR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC13"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308320",
+   "name": "LOTFI REDA OUMRANI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC15"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "314401",
+   "name": "BENSACI HADJ ABDELKRIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC16"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311343",
+   "name": "KADRI AMAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC18"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308875",
+   "name": "BENYAMINA OUSSAMA",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC19"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308376",
+   "name": "ZINEDDINE MEHDI LOUNNAS",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC20"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308636",
+   "name": "KASRI ABDELKADER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC21"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308299",
+   "name": "BRAHIM GUERGAH",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC22"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308385",
+   "name": "IBRAHIM FAYCAL CHERFI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC23"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308296",
+   "name": "ABDELKADER DRICHE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MC24"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "307937",
+   "name": "LAZAAR TOUFIK",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MD01"
+    },
+    {
+     "n": 2,
+     "bedId": "MD02"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308362",
+   "name": "HAMID KALOUNE",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MD03"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311721",
+   "name": "BOKHTACHE ABDELKADER",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MD09"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "311372",
+   "name": "HABDALA SILINI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "MD10"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308015",
+   "name": "MEDDAH CHERIFI",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "O2A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "294427",
+   "name": "KESSACI AHMED",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "P1A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "265137",
+   "name": "GHERABI KARIM",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "P2A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308027",
+   "name": "BAKIR ABDELAAZIZ",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "P4A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "265140",
+   "name": "DJEDAINI MAAMAR",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "P5A"
+    }
+   ]
+  },
+  {
+   "bookingNumber": "308525",
+   "name": "DRIDI YOUCEF",
+   "status": "CHECKED_IN",
+   "passengers": [
+    {
+     "n": 1,
+     "bedId": "P6A"
+    }
+   ]
+  }
+ ]
+}

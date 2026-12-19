@@ -1,0 +1,110 @@
+[
+  {
+    "username": "admin",
+    "initials": "ADM",
+    "lastName": "ADMIN",
+    "firstName": "Démo",
+    "role": "ADMINISTRATEUR",
+    "salt": "b648025a18ae1a65508086aa906594e8",
+    "hash": "60ecfb6c0f2da8e6f9b74eb8c6c712a3516095ee49f511b59cceeb784cbd8f0b",
+    "active": true,
+    "permissions": [
+      "view",
+      "embark",
+      "upgrade",
+      "modify_upgrade",
+      "free_change",
+      "housekeeping",
+      "arrival",
+      "reports",
+      "manage_prices",
+      "manage_users",
+      "manage_plans"
+    ],
+    "permVersion": 3
+  },
+  {
+    "username": "reception",
+    "initials": "CRD",
+    "lastName": "RÉCEPTION",
+    "firstName": "Démo",
+    "role": "CHEF_RECEPTION",
+    "salt": "fc3a79a1302ae17b529538e756ec5c3a",
+    "hash": "a91e62a99f826b465ad6a5a363faea8f8830788eff9dec3f807c3a6495fe773a",
+    "active": true,
+    "permissions": [
+      "view",
+      "embark",
+      "upgrade",
+      "modify_upgrade",
+      "free_change",
+      "reports"
+    ],
+    "permVersion": 3
+  },
+  {
+    "username": "commissaire",
+    "initials": "COM",
+    "lastName": "COMMISSAIRE",
+    "firstName": "Démo",
+    "role": "COMMISSAIRE",
+    "salt": "caa368411cc4dab48625f44e9c806659",
+    "hash": "d416a1035d85433bb117983c64531f9a1a5ed1dd5a8c2c8c0020f3bedd3a0cd4",
+    "active": true,
+    "permissions": [
+      "view",
+      "embark",
+      "upgrade",
+      "modify_upgrade",
+      "free_change",
+      "reports"
+    ],
+    "permVersion": 3
+  },
+  {
+    "username": "commercial",
+    "initials": "CML",
+    "lastName": "COMMERCIAL",
+    "firstName": "Démo",
+    "role": "COMMERCIAL",
+    "salt": "62b11c38640c4c99fb62eec19791a14c",
+    "hash": "fa5e8bca967865581f7e3cc4eea0d3133dca1deb06771030815b004b336c66ee",
+    "active": true,
+    "permissions": [
+      "view",
+      "upgrade",
+      "reports"
+    ],
+    "permVersion": 3
+  },
+  {
+    "username": "responsable",
+    "initials": "RCB",
+    "lastName": "RESPONSABLE",
+    "firstName": "Démo",
+    "role": "RESPONSABLE_CABINES",
+    "salt": "831c6f5a3bd5af2852bc595adb49be3c",
+    "hash": "104648dfab71e087a8eead3fdc37ebd8c3b5411acb30ffa03243e5b5bcb9de67",
+    "active": true,
+    "permissions": [
+      "view",
+      "housekeeping",
+      "arrival"
+    ],
+    "permVersion": 3
+  },
+  {
+    "username": "cabinier",
+    "initials": "CAB",
+    "lastName": "CABINIER",
+    "firstName": "Démo",
+    "role": "CABINIER",
+    "salt": "d364450456537c9381b00e35d587358f",
+    "hash": "4036bc9e12d902bc0449985616be4fbadd1c3a8e9d736cf274526537259813f5",
+    "active": true,
+    "permissions": [
+      "view"
+    ],
+    "permVersion": 3
+  }
+]

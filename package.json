@@ -1,0 +1,16 @@
+{
+  "name": "ship-upgrade",
+  "version": "0.1.0",
+  "description": "Surclassement des passagers : lecture des bookings, check-in/embarquement et attribution de cabines",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode": "^1.5.4"
+  }
+}

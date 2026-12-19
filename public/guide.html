@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guide d'utilisation — Surclassement des passagers</title>
+  <style>
+    :root { --ink: #14232d; --muted: #5d7381; --line: #cfd9df; --sea: #0e2a3b; --accent: #1c4259; --warn: #fff4d6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #eef2f4; line-height: 1.55; }
+    .wrap { max-width: 880px; margin: 1.5rem auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 2rem 2.4rem; }
+    header { border-bottom: 4px solid var(--sea); margin-bottom: 1.2rem; padding-bottom: .8rem; }
+    h1 { margin: 0 0 .3rem; font-size: 1.8rem; }
+    h2 { margin: 2rem 0 .5rem; font-size: 1.25rem; color: var(--sea); border-bottom: 1px solid var(--line); padding-bottom: .2rem; }
+    h3 { margin: 1.2rem 0 .3rem; font-size: 1rem; }
+    p, li { font-size: .95rem; }
+    nav ol { columns: 2; padding-left: 1.2rem; }
+    nav a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .9rem; }
+    th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+    th { background: #f3f6f8; }
+    .note { background: var(--warn); border-left: 4px solid #e3a21a; padding: .6rem .8rem; margin: .8rem 0; }
+    .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: .3rem; }
+    .g { background: #2f9e6f; } .a { background: #e3a21a; } .r { background: #c9473d; } .s { background: #6b7782; }
+    .h { background: #2f9e6f repeating-linear-gradient(45deg, transparent 0 3px, rgba(0,0,0,.35) 3px 5px); }
+    .p { background: linear-gradient(to right, #c9473d 0 50%, #2f9e6f 50% 100%); }
+    code, kbd { background: #f3f6f8; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; font-size: .88em; }
+    @media print { body { background: #fff; } .wrap { border: 0; margin: 0; max-width: none; padding: 0; } h2 { break-after: avoid; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Guide d'utilisation</h1>
+    <p style="margin:0;color:var(--muted)">Surclassement des passagers · plan du navire, lits, reçus et recette de la traversée. Pour en faire un PDF : <kbd>Ctrl</kbd> + <kbd>P</kbd>.</p>
+  </header>
+
+  <nav aria-label="Sommaire">
+    <ol>
+      <li><a href="#s1">À quoi sert l'application</a></li>
+      <li><a href="#s2">Se connecter, comptes et opérations</a></li>
+      <li><a href="#s3">L'écran principal</a></li>
+      <li><a href="#s4">Lire le plan du navire</a></li>
+      <li><a href="#s5">États des cabines (LP, LS, OP, OS)</a></li>
+      <li><a href="#s6">Check-in et embarquement</a></li>
+      <li><a href="#s7">Surclasser un passager</a></li>
+      <li><a href="#s8">Lits, cabines exclusives et partagées</a></li>
+      <li><a href="#s9">Changement gratuit (0 €) avec motif</a></li>
+      <li><a href="#s10">Modifier un surclassement</a></li>
+      <li><a href="#s11">Les reçus en 3 copies</a></li>
+      <li><a href="#s12">L'état journalier (recette)</a></li>
+      <li><a href="#s13">Fin de traversée et nettoyage</a></li>
+      <li><a href="#s14">Administration : utilisateurs</a></li>
+      <li><a href="#s15">Administration : tarification</a></li>
+      <li><a href="#s15b">Administration : plans de cabinage et départs</a></li>
+      <li><a href="#s16">Règles à retenir</a></li>
+      <li><a href="#s17">Questions fréquentes</a></li>
+      <li><a href="#s18">Pour l'informatique</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="s1">1. À quoi sert l'application</h2>
+  <p>L'application permet à la réception de <b>surclasser un passager embarqué</b> : le déplacer d'un fauteuil ou d'une cabine vers une autre installation, <b>lit par lit</b>, en encaissant le prix prévu par la table de tarification. Elle libère l'installation d'origine, met à jour le plan en couleurs, imprime des <b>reçus numérotés en 3 copies</b> et tient l'<b>état journalier</b> (recette de la traversée). Le responsable des cabines gère l'état de propreté des cabines, et l'administrateur gère les utilisateurs et la tarification.</p>
+
+  <h2 id="s2">2. Se connecter, comptes et opérations</h2>
+  <p>Ouvrez l'application dans le navigateur (adresse donnée par l'informatique, par exemple <code>http://localhost:3000</code>), saisissez votre <b>identifiant</b> (ou vos <b>initiales</b>) et votre <b>mot de passe</b>, puis cliquez sur <b>Se connecter</b>. Le bouton <b>Déconnexion</b> est en haut à droite. Après 5 erreurs de mot de passe, la connexion est bloquée une minute.</p>
+  <p>Chaque utilisateur a <b>ses propres opérations</b>, activées ou désactivées par l'administrateur. Ce que vous ne pouvez pas faire est grisé ou signalé par un message. Les opérations existantes :</p>
+  <table>
+    <tr><th>Opération</th><th>Ce qu'elle permet</th></tr>
+    <tr><td>Consulter</td><td>Voir le plan, les dossiers et les cabines</td></tr>
+    <tr><td>Embarquer</td><td>Check-in et embarquement des passagers</td></tr>
+    <tr><td>Surclasser</td><td>Surclasser, changer de cabine, ajouter un lit</td></tr>
+    <tr><td>Modifier un surclassement</td><td>Annuler et remplacer un surclassement</td></tr>
+    <tr><td>Changement gratuit</td><td>Attribuer ou changer une installation à 0 €, avec motif obligatoire</td></tr>
+    <tr><td>États des cabines</td><td>Changer LP / LS / OS, « Nettoyage terminé »</td></tr>
+    <tr><td>Arrivée</td><td>Clôturer la traversée (arrivée du navire)</td></tr>
+    <tr><td>États et reçus</td><td>Éditer l'état journalier, réimprimer les reçus</td></tr>
+    <tr><td>Tarifs</td><td>Modifier la table de tarification</td></tr>
+    <tr><td>Plans de cabinage</td><td>Importer un plan PDF (nouveau départ), renseigner Commandant et Commissaire</td></tr>
+    <tr><td>Utilisateurs</td><td>Créer des comptes et gérer leurs opérations</td></tr>
+  </table>
+  <div class="note"><b>Comptes de démonstration</b> (à remplacer avant l'exploitation) : <code>admin</code> / <code>admin2026</code> (toutes les opérations), <code>reception</code> / <code>reception2026</code> (chef de réception), <code>commissaire</code> / <code>commissaire2026</code>, <code>commercial</code> / <code>commercial2026</code>, <code>responsable</code> / <code>responsable2026</code> (responsable des cabines), <code>cabinier</code> / <code>cabinier2026</code> (consultation).</div>
+
+  <h2 id="s3">3. L'écran principal</h2>
+  <ul>
+    <li><b>En-tête</b> : la liste <b>Départ</b> pour choisir la traversée (chaque départ a ses propres dossiers, cabines et opérations), puis la route, le navire, la date et l'heure de départ et d'arrivée et, à droite, vos liens : <i>État journalier</i>, <i>Administration</i> (selon vos opérations), <i>Guide</i>.</li>
+    <li><b>À gauche</b> : la liste des dossiers. Recherchez par nom ou par numéro de booking, filtrez par statut. Cliquer sur un dossier ouvre sa fenêtre.</li>
+    <li><b>À droite</b> : le plan du navire. Les boutons <b>− / Ajuster / +</b> changent la taille des cabines, <b>Plan seul</b> cache la liste pour agrandir le navire.</li>
+    <li>La page se rafraîchit toute seule toutes les 30 secondes (vous voyez les changements des autres utilisateurs).</li>
+  </ul>
+
+  <h2 id="s4">4. Lire le plan du navire</h2>
+  <p>Le navire est dessiné de la poupe (à gauche) à la proue (à droite) : cabines extérieures, cabines intérieures, salon des fauteuils Pullman, et les suites à la proue. <b>Chaque tuile est découpée par lit</b> : une cabine de 2 lits est divisée en 2 moitiés, une cabine de 4 lits en 4 quarts.</p>
+  <table>
+    <tr><td><span class="sw g"></span>Vert</td><td>Lit libre</td></tr>
+    <tr><td><span class="sw a"></span>Orange</td><td>Lit <b>RÉSERVÉ</b> : passager pas encore embarqué, ou lit acheté mais non occupé</td></tr>
+    <tr><td><span class="sw r"></span>Rouge</td><td>Lit occupé par un passager embarqué</td></tr>
+    <tr><td><span class="sw p"></span>Moitié rouge, moitié verte</td><td>Cabine occupée avec des <b>lits libres</b> ; un petit chiffre vert indique combien (visible quand les cabines sont assez grandes)</td></tr>
+    <tr><td><span class="sw h"></span>Hachures</td><td>Cabine <b>sale</b> (LS) : non affectable</td></tr>
+    <tr><td><span class="sw s"></span>Gris</td><td>Cabine <b>hors service</b> (OS)</td></tr>
+  </table>
+  <p>Les badges <b>EX</b> (cabine exclusive), <b>F</b> et <b>H</b> (cabine partagée réservée aux femmes ou aux hommes) apparaissent sur les cabines quand elles sont assez grandes. Cliquez sur une installation pour voir ses lits, qui y dort et son type d'occupation. Un contour pointillé signale une installation <b>déduite du plan</b> (absente de la liste d'origine) : à confirmer.</p>
+
+  <h2 id="s5">5. États des cabines (LP, LS, OP, OS)</h2>
+  <p>Ces états concernent les <b>cabines et les suites</b>, pas les fauteuils.</p>
+  <table>
+    <tr><th>État</th><th>Signification</th><th>Affectable ?</th></tr>
+    <tr><td><b>LP</b></td><td>Libre propre</td><td><b>Oui, seul état affectable</b></td></tr>
+    <tr><td><b>LS</b></td><td>Libre sale (à nettoyer)</td><td>Non</td></tr>
+    <tr><td><b>OP</b></td><td>Occupée : au moins un passager embarqué. Automatique.</td><td>Non</td></tr>
+    <tr><td><b>OS</b></td><td>Hors service (décidé par le responsable, sur une cabine sans passager)</td><td>Non</td></tr>
+  </table>
+  <p>Le <b>responsable des cabines</b> change l'état : cliquez sur une cabine, puis sur LP, LS ou OS. OP ne se règle pas à la main. Une cabine quittée par un passager surclassé ou déplacé passe automatiquement en <b>LS</b>.</p>
+
+  <h2 id="s6">6. Check-in et embarquement</h2>
+  <p>Un passager ne peut être surclassé qu'<b>embarqué</b>. Ouvrez son dossier : si le statut est « Réservé », cliquez sur <b>Faire le check-in</b>, puis sur <b>Embarquer le passager</b> (opération « Embarquer »). Dès l'embarquement, ses lits passent en rouge.</p>
+
+  <h2 id="s7">7. Surclasser un passager</h2>
+  <p>Il existe <b>deux types de changement d'installation</b> : le <b>surclassement payant</b> et le <b>changement gratuit (0 €)</b> avec motif (section 9). Dans la fenêtre du dossier, deux onglets permettent de choisir (selon vos opérations).</p>
+  <ol>
+    <li>Cliquez sur le dossier à gauche : la fenêtre affiche l'<b>installation actuelle</b>, avec le lit de chaque passager, et le <b>sexe des passagers</b>.</li>
+    <li><b>Sexe des passagers</b> : il vient du dossier de réservation. En attendant le branchement au système de réservation, choisissez Femme ou Homme pour chaque passager et cliquez sur <b>Enregistrer</b>. Il est nécessaire pour affecter une cabine partagée.</li>
+    <li>Onglet <b>Surclassement payant</b> : <b>toutes les catégories</b> sont proposées comme destinations. Chaque carte indique la <b>disponibilité réelle</b> (« 4 lits · 2 cabines disponibles ») ou <b>« 0 disponible »</b> avec la raison (par exemple « Sexe des passagers non renseigné » ou « Pas assez de lits libres »), et le <b>prix</b>. Une catégorie à « 0 disponible » est grisée.</li>
+    <li>Choisissez une cabine dans la liste. Les passagers sont placés lit par lit : « Pax 1 → 7101A, Pax 2 → 7101B ». Une cabine déjà partagée affiche ses lits libres et son sexe (« 1 lit libre · F »).</li>
+    <li>Si la cabine est vide et a plus de lits que de passagers, réglez les <b>lits supplémentaires</b> (section 8).</li>
+    <li>Vérifiez le prix et le résumé, puis <b>Confirmer le surclassement</b>. L'ancienne installation est libérée (une cabine passe en LS) et les <b>reçus</b> sont prêts : <b>Imprimer les reçus (P, B, R)</b>.</li>
+  </ol>
+  <div class="note">Le surclassement payant ne propose pas la catégorie d'origine : un changement dans la même catégorie est un changement <b>gratuit</b>, avec motif. Les fauteuils (EF) ne sont pas une destination de surclassement payant.</div>
+
+  <h2 id="s8">8. Lits, cabines exclusives et partagées</h2>
+  <p>Le prix se calcule <b>par lit</b> (50 € le lit par défaut). Les suites (P1 à P6) sont vendues <b>entières, 200 €</b>, quelle que soit la catégorie d'origine. Chaque cabine est <b>exclusive</b> ou <b>partagée</b>.</p>
+  <h3>Cabine exclusive (badge EX)</h3>
+  <ul>
+    <li>Un seul dossier tient <b>tous les lits</b> : des passagers (famille, couple, amis) qui ont réservé ensemble toute la cabine, ou un passager qui a acheté son lit et tous les autres lits (bouton <b>Cabine entière</b>, ou <b>Ajouter un lit</b> plus tard). Toute suite occupée est exclusive.</li>
+    <li>Elle n'est <b>jamais proposée à d'autres passagers</b>, même si un lit n'est pas occupé : ce lit reste <b>RÉSERVÉ</b> (orange) et ne peut pas être remis en vente.</li>
+  </ul>
+  <h3>Cabine partagée (badge F ou H)</h3>
+  <ul>
+    <li>Le <b>sexe</b> du passager fixe le type de la cabine : si une femme prend un lit, la cabine devient <b>partagée réservée aux femmes</b> ; si un homme prend un lit, <b>réservée aux hommes</b>. Les lits restants ne sont vendus à bord <b>qu'à des passagers du même sexe</b>.</li>
+    <li>Si le sexe des occupants n'est pas renseigné, ou si la cabine est mixte (groupe), ses lits libres ne sont pas vendables.</li>
+    <li>Les suites ne sont jamais partagées.</li>
+  </ul>
+  <h3>Lits supplémentaires</h3>
+  <ul>
+    <li>Un passager prend <b>un lit</b> et paie 50 € : la cabine est <b>partagée</b> (moitié rouge, moitié verte, avec le nombre de lits libres).</li>
+    <li>Dans une cabine <b>vide</b>, il peut acheter d'autres lits tout de suite (compteur « Lits supplémentaires ») ou plus tard (bouton <b>Ajouter un lit</b>, tant que le lit est libre). Quand tous les lits sont pris par lui, la cabine devient <b>exclusive</b>.</li>
+    <li>Dans une cabine déjà partagée avec d'autres passagers, on ne peut pas acheter de lit en plus pour la rendre exclusive.</li>
+  </ul>
+
+  <h2 id="s9">9. Changement gratuit (0 €) avec motif</h2>
+  <p>Un changement d'installation à <b>0 €</b> exige toujours un <b>motif</b> (onglet <b>Changement gratuit (0 €)</b>, opération « Changement gratuit »). Le bouton de confirmation reste grisé tant que le motif n'est pas choisi.</p>
+  <table>
+    <tr><th>Motif</th><th>Quand</th></tr>
+    <tr><td>Geste commercial accordé par le commissaire</td><td>Décision commerciale du commissaire</td></tr>
+    <tr><td>Cabine initialement réservée hors service</td><td>Défaillance technique (conduite d'eau, etc.). L'ancienne cabine, une fois vide, passe automatiquement en <b>OS</b> (hors service) pour ne plus être attribuée.</td></tr>
+    <tr><td>Passager VIP</td><td>Protocole VIP : le <b>numéro du bon de protocole</b> est obligatoire.</td></tr>
+  </table>
+  <p>Le changement gratuit peut viser <b>n'importe quelle catégorie</b> (la même, ou une catégorie supérieure, y compris une suite). Les règles de disponibilité, de sexe et de cabine exclusive ou partagée s'appliquent aussi. Il donne un reçu de 0 € portant le motif et le numéro du bon, et une ligne de l'état journalier.</p>
+
+  <h2 id="s10">10. Modifier un surclassement</h2>
+  <p>Dans un dossier déjà surclassé, le bouton <b>Modifier le surclassement</b> (opération « Modifier un surclassement ») permet de choisir une autre catégorie ou une autre cabine. Le système <b>annule</b> les lignes payées (lignes négatives) puis <b>crée</b> la nouvelle. Exemple : 100 € payés, puis passage en suite à 200 € :</p>
+  <ul>
+    <li>a) paiement précédent : 100 € · b) annulation : −100 € · c) nouveau paiement : 200 € (le reçu affiche ces trois lignes).</li>
+    <li><b>Net à encaisser = a + b + c.</b> Exemple : un passager a payé 50 € pour un lit, sa cabine tombe en panne et il est installé gratuitement (motif « cabine hors service ») : a) 50 € · b) −50 € · c) 0 € ; <b>net = 50 − 50 + 0 = 0 €</b>, il ne paie rien.</li>
+  </ul>
+  <p>Le prix est toujours calculé depuis l'installation d'<b>origine</b> du passager (par exemple depuis le fauteuil), quel que soit le nombre de modifications. Les lits supplémentaires de l'ancien surclassement sont annulés avec lui.</p>
+
+  <h2 id="s11">11. Les reçus en 3 copies</h2>
+  <p>Chaque opération (surclassement, changement de cabine, lit supplémentaire, modification) donne un reçu en <b>trois copies</b> : <b>P</b> pour le passager, <b>B</b> pour le bord, <b>R</b> pour la réception. Elles sont numérotées dans l'ordre et portent l'année : <code>R-0000001/2026</code>, <code>P-0000001/2026</code>, <code>B-0000001/2026</code>.</p>
+  <p>Chaque copie contient : le QR code et les informations de la traversée, la date et l'heure, l'opérateur, le dossier et le passager, le <b>numéro de carte d'accès</b> (laissé vide tant que le système de réservation ne le fournit pas), le <b>lit initial</b> (libéré) et le <b>nouveau lit</b> (occupé), les lits restés libres ou « cabine exclusive », le détail des lignes de paiement et d'annulation, le total à encaisser et deux cadres de signature.</p>
+  <p>Cliquez sur <b>Imprimer les reçus (P, B, R)</b> après l'opération. Dans la page du reçu : <b>Imprimer les 3 copies</b>, ou une seule copie. Pour réimprimer plus tard : ouvrez le dossier, boutons « Reçus n°… » (opération « États et reçus », « Surclasser » ou « Modifier »).</p>
+
+  <h2 id="s12">12. L'état journalier (recette)</h2>
+  <p>Le lien <b>État journalier</b> (opération « États et reçus ») ouvre l'<b>état des opérations de surclassement</b> de la traversée, à imprimer en paysage. Il porte un <b>numéro de référence</b> du type <code>CRA-00000001-2026</code> (code du navire, séquence automatique sur 8 chiffres, année) : une réimpression garde le même numéro, un nouveau départ prend le numéro suivant. Il contient : le QR code et les informations de la traversée (dont le <b>Commandant</b> et le <b>Commissaire</b>), la date et l'éditeur de l'état, un récapitulatif (dossiers, passagers, checked-in, embarqués, surclassements, changements de cabine, lits supplémentaires, lignes annulées), puis <b>toutes les lignes</b> avec le numéro de reçu R, la nature, le dossier et le passager, le <b>numéro de carte d'accès</b>, l'installation (initiale → nouvelle, lits), l'opérateur et le montant. En bas : le total des paiements, le total des annulations, la <b>recette nette de la traversée</b>, et <b>deux cadres de signature</b> : <b>Le Commandant</b> et <b>Le Commissaire</b>, avec leurs noms s'ils sont renseignés (sinon des pointillés à compléter à la main).</p>
+
+  <h2 id="s13">13. Fin de traversée et nettoyage</h2>
+  <ol>
+    <li>À l'<b>heure d'arrivée</b> du navire, toutes les cabines occupées passent <b>automatiquement en LS</b>, et les embarquements et surclassements sont fermés. Un bandeau l'indique.</li>
+    <li>Après le nettoyage, le responsable des cabines clique sur <b>Nettoyage terminé : LS → LP</b> : toutes les cabines LS passent en LP.</li>
+    <li>Il met ensuite en <b>OS</b> (hors service) les cabines qui ne doivent pas être attribuées : clic sur la cabine, puis OS.</li>
+  </ol>
+  <p>Pour une démonstration, le bouton <b>Simuler l'arrivée du navire</b> (opération « Arrivée ») déclenche la même bascule.</p>
+
+  <h2 id="s14">14. Administration : utilisateurs</h2>
+  <p>Lien <b>Administration</b> (opération « Utilisateurs »), onglet <b>Utilisateurs et droits</b>.</p>
+  <ul>
+    <li><b>Créer un utilisateur</b> : nom, prénom, fonction (Commissaire, Commercial, Chef de réception, Cabinier, Responsable des cabines, Administrateur), initiales (2 à 5 lettres, elles servent d'identifiant), mot de passe initial (8 caractères minimum). Les opérations sont préremplies selon la fonction : cochez ou décochez avant de créer.</li>
+    <li><b>Activer ou désactiver une opération</b> pour un utilisateur : cochez ou décochez dans le tableau, c'est enregistré aussitôt. Le changement s'applique à sa prochaine action.</li>
+    <li><b>Compte actif</b> : décochez pour bloquer un utilisateur (sa session s'arrête, il ne peut plus se connecter).</li>
+    <li><b>Mot de passe</b> : bouton pour en définir un nouveau.</li>
+    <li>L'administrateur ne peut pas désactiver son propre compte ni retirer sa propre opération « Utilisateurs », et il doit toujours rester un administrateur actif.</li>
+  </ul>
+
+  <h2 id="s15">15. Administration : tarification</h2>
+  <p>Onglet <b>Tarification</b> (opération « Tarifs »). <b>Toutes les catégories sont des destinations possibles</b> : la tarification fixe seulement le prix. Tarif général de départ :</p>
+  <ul>
+    <li><b>Toutes les catégories → toutes les catégories : 50 € le lit</b> (vers les cabines A2E, A4E, B2I, B4I) ;</li>
+    <li><b>Toutes les catégories → suites (A6E) : 200 € la cabine entière</b> (obligatoire, la suite n'est pas vendue au lit).</li>
+  </ul>
+  <p>Pour un trajet particulier, ajoutez une ligne (par exemple EF → A4E) avec un <b>prix d'un lit</b> et/ou un <b>prix de la cabine entière</b> (appliqué quand le passager prend tous les lits). La ligne la plus précise est prioritaire : (origine, destination), puis (toutes, destination), puis (origine, toutes), puis (toutes, toutes). « EF » désigne le fauteuil Pullman (PS) : il n'est une destination payante que s'il a sa propre ligne. Si une catégorie n'a aucun tarif, elle s'affiche « Tarif non défini ». Les surclassements déjà faits gardent leur prix.</p>
+
+  <h2 id="s15b">15 bis. Administration : plans de cabinage et départs</h2>
+  <p>Onglet <b>Plans de cabinage</b> (opération « Plans de cabinage »).</p>
+  <ul>
+    <li><b>Importer un départ</b> : cliquez sur <b>Plan de cabinage (PDF)</b>, choisissez le fichier du rapport « Cabin list » du départ, saisissez si vous le souhaitez le nom du <b>Commandant</b>, celui du <b>Commissaire</b> et le code du navire, puis <b>Importer le plan</b>. L'application lit le navire, la route, les dates et heures de départ et d'arrivée, les cabines, les lits, les passagers et les catégories, et contrôle le résultat avec le résumé du PDF (« tout concorde », ou la liste des écarts).</li>
+    <li>Les cabines <b>absentes de la liste</b> (donc vides) sont déduites des numéros manquants et marquées « à confirmer » (contour pointillé) : vérifiez-les sur le navire réel.</li>
+    <li>Un départ déjà importé (même navire, même date et heure) n'est pas écrasé : supprimez-le d'abord.</li>
+    <li>Le départ importé apparaît dans la liste <b>Départ</b> de la page principale. Chaque départ a ses propres opérations et son propre état journalier.</li>
+    <li>Le tableau <b>Départs</b> permet de saisir ou corriger le <b>Commandant</b> et le <b>Commissaire</b> de chaque départ, et de supprimer un départ importé.</li>
+  </ul>
+  <div class="note">Le sexe des passagers n'est pas dans le plan PDF : il doit venir du système de réservation (ou être saisi dans le dossier), voir la section 8.</div>
+
+  <h2 id="s16">16. Règles à retenir</h2>
+  <ul>
+    <li>Seul un passager <b>embarqué</b> peut être surclassé ou changé d'installation.</li>
+    <li>Toutes les catégories sont proposées ; la <b>disponibilité réelle des lits</b> décide (« 0 disponible »).</li>
+    <li>Deux types de changement : <b>surclassement payant</b> (50 € le lit, suite 200 €) et <b>changement gratuit (0 €)</b> avec motif obligatoire (VIP : n° de bon).</li>
+    <li>Une cabine <b>vide</b> n'est affectable que si elle est <b>LP</b> ; une cabine <b>partagée</b> ne reçoit que des passagers du <b>même sexe</b> ; une cabine <b>exclusive</b> n'est jamais proposée. Les lits achetés non occupés restent <b>RÉSERVÉS</b>.</li>
+    <li>Les états LP / LS / OP / OS concernent les cabines et les suites, pas les fauteuils.</li>
+    <li>Le dossier doit tenir : autant de lits que de passagers (les fauteuils : un fauteuil libre par passager).</li>
+    <li>Le prix est calculé depuis l'installation d'origine. Modifier = annuler (lignes négatives) + recréer.</li>
+    <li>Chaque opération donne un reçu P, B, R numéroté et une ligne de l'état journalier.</li>
+  </ul>
+
+  <h2 id="s17">17. Questions fréquentes</h2>
+  <table>
+    <tr><th>Problème</th><th>Solution</th></tr>
+    <tr><td>Une catégorie affiche « 0 disponible »</td><td>Aucun lit ne peut être attribué à ce dossier. La raison est écrite à côté : sexe non renseigné, cabine exclusive, cabine réservée à l'autre sexe, à nettoyer (LS), hors service (OS), pas assez de lits libres…</td></tr>
+    <tr><td>« Sexe des passagers non renseigné »</td><td>Renseignez Femme ou Homme dans le dossier puis <b>Enregistrer</b>. Les suites et les fauteuils n'en ont pas besoin.</td></tr>
+    <tr><td>Une cabine verte n'est pas proposée</td><td>Elle est LS ou OS, exclusive, réservée à l'autre sexe, ou le sexe de ses occupants n'est pas connu.</td></tr>
+    <tr><td>« Tarif non défini »</td><td>L'administrateur doit compléter la tarification (section 15).</td></tr>
+    <tr><td>Le bouton de confirmation reste grisé en changement gratuit</td><td>Choisissez le motif ; pour un VIP, saisissez le numéro du bon de protocole.</td></tr>
+    <tr><td>« Votre compte n'a pas cette opération »</td><td>Demandez à l'administrateur de l'activer pour vous.</td></tr>
+    <tr><td>« Session expirée »</td><td>Reconnectez-vous (une session dure 8 heures, et s'arrête si le compte est désactivé).</td></tr>
+    <tr><td>Les cabines sont très petites</td><td>Utilisez <b>+</b> ou <b>Plan seul</b>.</td></tr>
+    <tr><td>Le numéro de carte d'accès est vide</td><td>Normal pour l'instant : il s'affichera automatiquement quand le système de réservation le fournira.</td></tr>
+  </table>
+
+  <h2 id="s18">18. Pour l'informatique</h2>
+  <ul>
+    <li>Démarrage : dans le dossier du projet, <code>npm install</code> (à refaire après chaque mise à jour qui ajoute un composant) puis <code>npm run dev</code> ; adresse <code>http://localhost:3000</code>. Tests automatiques : <code>npm test</code>.</li>
+    <li>Fichiers de données : <code>data/departures/</code> (plans importés), <code>data/departures-meta.json</code> (Commandant et Commissaire), <code>data/counters.json</code> (numéros de référence des états, à conserver), <code>data/users.json</code>, <code>data/prices.json</code>.</li>
+    <li><b>Version de démonstration</b> : les dossiers, cabines et opérations sont gardés <b>en mémoire</b> et remis à zéro à chaque redémarrage, y compris le registre des surclassements et la numérotation des reçus. Les utilisateurs (<code>data/users.json</code>) et la tarification (<code>data/prices.json</code>) sont, eux, enregistrés dans des fichiers.</li>
+    <li>Le branchement au système de réservation se fait dans <code>src/reservationClient.js</code> : lecture des départs, des bookings (numéro, nom, statut, <b>sexe de chaque passager</b>, <b>carte d'accès</b>) et des cabines, écriture des affectations. Le reste de l'application ne change pas.</li>
+    <li>Les comptes de démonstration et leurs mots de passe doivent être remplacés avant toute exploitation.</li>
+  </ul>
+</div>
+</body>
+</html>

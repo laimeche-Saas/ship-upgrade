@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reçu de surclassement</title>
+  <link rel="stylesheet" href="print.css" />
+  <style>@page { size: A4; margin: 10mm; }</style>
+</head>
+<body>
+  <div class="bar">
+    <button onclick="printOnly('')">Imprimer les 3 copies</button>
+    <button class="alt" onclick="printOnly('P')">Copie P seule</button>
+    <button class="alt" onclick="printOnly('B')">Copie B seule</button>
+    <button class="alt" onclick="printOnly('R')">Copie R seule</button>
+  </div>
+  <div id="sheets">Chargement…</div>
+  <script src="common.js"></script>
+  <script>
+    const COPIES = { P: "COPIE PASSAGER", B: "COPIE BORD", R: "COPIE RÉCEPTION" };
+    const op = new URLSearchParams(location.search).get("op");
+    function printOnly(letter) { document.body.className = letter ? "only-" + letter : ""; window.print(); document.body.className = ""; }
+
+    api("/api/operations/" + encodeURIComponent(op)).then((o) => {
+      const pays = o.lines.filter((l) => l.type === "PAYMENT");
+      const cancels = o.lines.filter((l) => l.type === "CANCELLATION");
+      const pay = pays[pays.length - 1];
+      const money = (e) => `<td class="amt ${e.type === "CANCELLATION" ? "neg" : ""}">${eur(e.amount, e.currency)}</td>`;
+      const line = (label, e, note) => `<tr><td>${label}<span class="sub">${esc(note || "")}</span></td><td>${esc(describe(e))}<span class="sub">${esc(bedsText(e))}</span></td>${money(e)}</tr>`;
+
+      // Lits : lit initial (libéré) -> nouveau lit (occupé)
+      const rowsBeds = pay.to.layout.map((p) => {
+        const init = pay.from.layout.find((x) => x.n === p.n);
+        return `<tr><td>Pax ${p.n}</td><td>${init ? esc(init.bedId) : "—"} <span class="sub">${o.kind === "EXTRA_BED" ? "lit d'origine" : "libéré"}</span></td><td><b>${esc(p.bedId)}</b> <span class="sub">occupé</span></td></tr>`;
+      }).join("");
+      const beds = rowsBeds + pay.to.heldBeds.map((id) => `<tr><td>Lit supplémentaire</td><td>—</td><td><b>${esc(id)}</b> <span class="sub">acheté</span></td></tr>`).join("");
+      const freeText = pay.to.freeBedIds.length
+        ? `Lits restants libres dans la cabine ${esc(pay.to.cabinId)} : ${esc(pay.to.freeBedIds.join(", "))}.`
+        : `Cabine ${esc(pay.to.cabinId)} exclusive pour ce dossier.`;
+
+      let rows = "";
+      if (o.isModification) {
+        rows += o.previousPayments.map((p) => line("a) Paiement précédent", p, "déjà encaissé le " + fmtDateTime(p.at))).join("");
+        rows += cancels.map((c) => line("b) Annulation", c, "annule la ligne a)")).join("");
+        rows += pays.map((p) => line("c) Nouveau paiement", p)).join("");
+      } else {
+        rows += pays.map((p) => line(esc(KIND_LABEL[p.kind]), p)).join("");
+      }
+      const detail = pay.detail.map((d) => d.label ? esc(d.label) + (d.count ? ` (${d.count} × ${d.unit != null ? eur(d.unit, o.currency) : ""})`.replace(" ()", "") : "") : `${d.count} lit${d.count > 1 ? "s" : ""} ${esc(d.from)} × ${eur(d.unit, o.currency)}`).join(", ");
+      const title = o.isModification ? "Modification de surclassement" : KIND_LABEL[o.kind];
+
+      document.getElementById("sheets").innerHTML = ["P", "B", "R"].map((L) => `
+        <article class="sheet copy" data-copy="${L}">
+          <div class="copybar">
+            <div class="letter">${L}</div>
+            <div><b>${COPIES[L]}</b><br><span class="sub">Reçu de ${esc(title.toLowerCase())}</span></div>
+            <div class="no">${esc(o.numbers[L])}<span>Reçus liés : ${["P", "B", "R"].filter((x) => x !== L).map((x) => esc(o.numbers[x])).join(" · ")}</span></div>
+          </div>
+          ${departureBlock(o.departure)}
+          <div class="meta">
+            <p><span>Date et heure</span>${esc(fmtDateTime(o.at))}</p>
+            <p><span>Opérateur</span>${esc(o.by ? o.by.name + " · " + o.by.roleLabel : "")}</p>
+            <p><span>Dossier (booking)</span><b>${esc(o.bookingNumber)}</b></p>
+            <p><span>Passager (dossier)</span>${esc(o.name)} · ${o.paxCount} pax</p>
+            <p><span>Nature</span><b>${esc(title)}</b></p>
+            ${o.motive ? `<p style="grid-column:1/-1"><span>Motif du changement gratuit</span>${esc(o.motive.label)}${o.motive.protocol ? ` · <b>bon de protocole n° ${esc(o.motive.protocol)}</b>` : ""}${o.motive.note ? ` · ${esc(o.motive.note)}` : ""}</p>` : ""}
+            <p><span>N° carte d'accès</span>${o.accessCard ? esc(o.accessCard) : '<span class="card-field"></span>'}</p>
+          </div>
+          <table>
+            <thead><tr><th>Passager / lit</th><th>Lit initial</th><th>Nouveau lit</th></tr></thead>
+            <tbody>${beds}</tbody>
+          </table>
+          <p class="sub" style="margin:-.5rem 0 1rem">${freeText}</p>
+          <table>
+            <thead><tr><th>Ligne</th><th>Installation (lits)</th><th class="amt">Montant</th></tr></thead>
+            <tbody>${rows}</tbody>
+            <tfoot><tr class="total"><td colspan="2">${o.isModification ? "Net à encaisser (a + b + c)" : "Total à encaisser"}</td><td class="amt">${eur(o.net, o.currency)}</td></tr></tfoot>
+          </table>
+          <p class="sub">Calcul du prix en vigueur : ${detail} = ${eur(pay.amount, o.currency)}.${o.kind === "EXTRA_BED" ? "" : " Les lits d'origine sont libérés dès l'installation dans le nouveau lit."}</p>
+          <div class="sigs">
+            <div class="sig small"><div><h4>Le passager</h4></div><p>Signature</p></div>
+            <div class="sig small"><div><h4>La réception</h4></div><p>Signature et cachet</p></div>
+          </div>
+          <p class="sub" style="margin-top:1rem">Opération ${esc(o.opId)} · ${COPIES[L].toLowerCase()} · à conserver.</p>
+        </article>`).join("");
+    }).catch((e) => (document.getElementById("sheets").innerHTML = e.status === 401 ? 'Connexion requise : <a href="/">ouvrez la page principale et connectez-vous</a>.' : esc(e.message)));
+  </script>
+</body>
+</html>

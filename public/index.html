@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Surclassement passagers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-main">
+      <label class="label" for="dep-select">Départ</label>
+      <select id="dep-select" class="dep-select"></select>
+      <h1 id="route">Chargement…</h1>
+      <p id="ship-name" class="sub"></p>
+    </div>
+    <div class="top-when">
+      <strong id="dep-time"></strong>
+      <span id="dep-date"></span>
+      <span id="arr" class="arr"></span>
+      <span class="top-links"><a id="lnk-statement" class="top-link" href="statement.html" target="_blank" hidden>État journalier</a> <a id="lnk-admin" class="top-link" href="admin.html" target="_blank" hidden>Administration</a> <a class="top-link" href="guide.html" target="_blank">Guide</a></span>
+      <span class="who"><span id="who"></span> <button id="logout" class="linkbtn">Déconnexion</button></span>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <section class="panel" id="pax-panel" aria-labelledby="pax-title">
+      <h2 id="pax-title">Passagers <span id="pax-count" class="count"></span></h2>
+      <input id="search" class="search" type="search" placeholder="Nom ou n° de booking" aria-label="Rechercher un passager" />
+      <div class="filters" role="group" aria-label="Filtrer par statut">
+        <button data-filter="ALL" class="on">Tous</button>
+        <button data-filter="CHECKED_IN">Checked-in</button>
+        <button data-filter="EMBARKED">Embarqués</button>
+      </div>
+      <ul id="pax-list" class="pax-list"></ul>
+    </section>
+
+    <section class="panel plan" aria-labelledby="plan-title">
+      <div class="plan-head">
+        <h2 id="plan-title">Plan du navire</h2>
+        <div class="toolbar">
+          <button class="tbtn" id="zoom-out" aria-label="Réduire les cabines">−</button>
+          <button class="tbtn" id="zoom-fit">Ajuster</button>
+          <button class="tbtn" id="zoom-in" aria-label="Agrandir les cabines">+</button>
+          <button class="tbtn" id="wide" aria-pressed="false">Plan seul</button>
+          <button class="tbtn primary" id="clean-all" hidden>Nettoyage terminé : LS → LP</button>
+          <button class="tbtn" id="arrival" hidden>Simuler l'arrivée du navire</button>
+        </div>
+      </div>
+      <ul class="legend" id="legend" aria-label="Légende">
+        <li><i class="sw lp"></i><b class="code">LP</b>Libre propre <b id="n-LP"></b></li>
+        <li><i class="sw ls"></i><b class="code">LS</b>Libre sale <b id="n-LS"></b></li>
+        <li><i class="sw reserved"></i>Réservée <b id="n-RES"></b></li>
+        <li><i class="sw occupied"></i><b class="code">OP</b>Occupée <b id="n-OP"></b></li>
+        <li><i class="sw part"></i>Occupée, lits libres <b id="n-PART"></b></li>
+        <li><i class="sw os"></i><b class="code">OS</b>Hors service <b id="n-OS"></b></li>
+        <li><i class="sw seat"></i>Fauteuils libres <b id="n-SEAT"></b></li>
+      </ul>
+      <p class="muted legend-note">Chaque tuile est divisée par lit : vert = libre, orange = réservé (y compris un lit acheté non occupé), rouge = occupé. Badges : <b>EX</b> cabine exclusive, <b>F</b> / <b>H</b> cabine partagée réservée aux femmes / aux hommes. Les états LP/LS/OP/OS concernent les cabines et les suites, pas les fauteuils.</p>
+      <p id="voyage-banner" class="banner" hidden></p>
+      <p id="hint" class="hint"></p>
+      <div class="ends"><span>◄ Poupe</span><span>Proue ►</span></div>
+      <div id="ship-scroll" class="ship-scroll"><div id="ship" class="ship"></div></div>
+    </section>
+  </main>
+
+  <dialog id="dlg" aria-labelledby="dlg-name">
+    <div class="dlg-head">
+      <div>
+        <h2 id="dlg-name"></h2>
+        <p id="dlg-sub" class="sub"></p>
+      </div>
+      <button id="dlg-close" class="x" aria-label="Fermer">&times;</button>
+    </div>
+    <div id="dlg-body" class="dlg-body"></div>
+  </dialog>
+
+  <dialog id="cdlg" aria-labelledby="cdlg-name">
+    <div class="dlg-head">
+      <div>
+        <h2 id="cdlg-name"></h2>
+        <p id="cdlg-sub" class="sub"></p>
+      </div>
+      <button id="cdlg-close" class="x" aria-label="Fermer">&times;</button>
+    </div>
+    <div id="cdlg-body" class="dlg-body"></div>
+  </dialog>
+
+  <dialog id="ldlg" aria-labelledby="ldlg-title">
+    <div class="dlg-head">
+      <div>
+        <h2 id="ldlg-title">Connexion</h2>
+        <p class="sub">Accès réservé au personnel</p>
+      </div>
+    </div>
+    <div class="dlg-body">
+      <label class="field">Identifiant<input id="l-user" autocomplete="username" /></label>
+      <label class="field">Mot de passe<input id="l-pass" type="password" autocomplete="current-password" /></label>
+      <p id="l-err" class="err" role="alert"></p>
+      <button id="l-go" class="btn primary">Se connecter</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

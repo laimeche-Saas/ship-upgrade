@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-main">
+      <h1>Administration</h1>
+      <p class="sub" id="who"></p>
+    </div>
+    <div class="top-when"><a class="top-link" href="/">← Retour au plan</a></div>
+  </header>
+
+  <main class="page">
+    <div class="tabs" id="tabs"></div>
+
+    <!-- ===== Utilisateurs et droits ===== -->
+    <section class="panel" id="tab-users" hidden>
+      <h2>Nouvel utilisateur</h2>
+      <div class="formgrid">
+        <label>Nom<input id="n-last" autocomplete="off" /></label>
+        <label>Prénom<input id="n-first" autocomplete="off" /></label>
+        <label>Fonction<select id="n-role"></select></label>
+        <label>Initiales (identifiant)<input id="n-init" maxlength="5" autocomplete="off" placeholder="ex. KB" /></label>
+        <label>Mot de passe initial<input id="n-pass" type="password" autocomplete="new-password" placeholder="8 caractères minimum" /></label>
+      </div>
+      <p class="muted" style="margin:0">Opérations activées pour ce compte (préremplies selon la fonction, modifiables) :</p>
+      <div class="opsgrid" id="n-ops"></div>
+      <button class="btn primary" id="n-create">Créer l'utilisateur</button>
+
+      <h2 style="margin-top:2rem">Utilisateurs et opérations</h2>
+      <p class="muted">Cochez ou décochez une opération pour un utilisateur : le changement est enregistré aussitôt et s'applique à sa prochaine action.</p>
+      <div class="tablewrap"><table class="utable" id="utable"></table></div>
+    </section>
+
+    <!-- ===== Plans de cabinage ===== -->
+    <section class="panel" id="tab-plans" hidden>
+      <h2>Importer un plan de cabinage</h2>
+      <p class="muted">Choisissez le PDF du rapport « Cabin list » d'un autre départ : l'application lit le navire, la route, les dates de départ et d'arrivée, les cabines, les passagers et les catégories, et crée le départ. Les cabines absentes de la liste (vides) sont déduites des numéros manquants et marquées « à confirmer ». Ensuite, choisissez le départ en haut de la page principale.</p>
+      <div class="formgrid">
+        <label>Plan de cabinage (PDF)<input id="pl-file" type="file" accept="application/pdf,.pdf" /></label>
+        <label>Commandant<input id="pl-captain" autocomplete="off" placeholder="Nom du Commandant" /></label>
+        <label>Commissaire<input id="pl-purser" autocomplete="off" placeholder="Nom du Commissaire" /></label>
+        <label>Code du navire (facultatif)<input id="pl-code" maxlength="5" autocomplete="off" placeholder="ex. CRA" /></label>
+      </div>
+      <button class="btn primary" id="pl-import">Importer le plan</button>
+      <div id="pl-result" class="muted" style="margin-top:.8rem"></div>
+
+      <h2 style="margin-top:2rem">Départs</h2>
+      <p class="muted">Le Commandant et le Commissaire sont imprimés sur l'état journalier et dans ses cadres de signature.</p>
+      <div class="tablewrap"><table class="utable" id="dtable"></table></div>
+    </section>
+
+    <!-- ===== Tarification ===== -->
+    <section class="panel" id="tab-prices" hidden>
+      <h2>Tarification des surclassements</h2>
+      <p class="muted">Toutes les catégories sont des destinations possibles : la tarification fixe seulement le <b>prix</b>. Le tarif général de départ est <b>« Toutes les catégories → Toutes les catégories : 50 € le lit »</b> et <b>« Toutes → suites (A6E) : 200 € la cabine entière »</b>. Ajoutez une ligne pour un trajet particulier (par exemple EF → A4E avec un prix pour 1 lit et un prix pour les 4 lits) : la ligne la plus précise est prioritaire. Le <b>prix d'un lit</b> est facturé pour chaque lit pris ; le <b>prix de la cabine entière</b> s'applique quand le passager prend tous les lits (cabine exclusive) ; s'il est seul renseigné, seule la cabine entière est vendue (suites). « EF » = fauteuil Pullman (PS), qui n'est une destination payante que s'il a sa propre ligne. Un changement dans la même catégorie n'est pas un surclassement : c'est un <b>changement gratuit</b>, avec motif obligatoire.</p>
+      <div class="tablewrap"><table class="utable" id="ptable"></table></div>
+      <div class="btns" style="margin-top:.8rem">
+        <button class="btn" id="p-add">Ajouter une ligne</button>
+        <button class="btn primary" id="p-save">Enregistrer la tarification</button>
+      </div>
+      <p class="muted" id="p-meta"></p>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="common.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+    const SHORT = { view: "Consulter", embark: "Embarquer", upgrade: "Surclasser", modify_upgrade: "Modifier surclass.", free_change: "Changement gratuit", housekeeping: "États cabines", arrival: "Arrivée", reports: "États et reçus", manage_prices: "Tarifs", manage_plans: "Plans cabinage", manage_users: "Utilisateurs" };
+    let me, cat, users = [], perms = [], functions = [], routes = [], categories = [];
+
+    function toast(msg, err) {
+      const t = $("toast"); t.textContent = msg; t.className = "toast show" + (err ? " error" : "");
+      clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = "toast"), 4000);
+    }
+    document.addEventListener("unauthorized", () => (document.querySelector("main").innerHTML = '<p class="panel">Connexion requise : <a href="/">ouvrez la page principale et connectez-vous</a>.</p>'));
+
+    // ---- Utilisateurs --------------------------------------------------------------
+    function opsChecks(container, checked, onChange, disabledKeys = []) {
+      container.innerHTML = "";
+      for (const p of perms) {
+        const l = mk("label");
+        const c = mk("input"); c.type = "checkbox"; c.value = p.key; c.checked = checked.includes(p.key); c.disabled = disabledKeys.includes(p.key);
+        if (onChange) c.onchange = onChange;
+        l.append(c, document.createTextNode(p.label));
+        container.appendChild(l);
+      }
+    }
+    const checkedOps = (container) => [...container.querySelectorAll("input:checked")].map((i) => i.value);
+
+    function renderCreateForm() {
+      $("n-role").innerHTML = functions.map((f) => `<option value="${esc(f.code)}">${esc(f.label)}</option>`).join("");
+      const fill = () => opsChecks($("n-ops"), (functions.find((f) => f.code === $("n-role").value) || {}).permissions || []);
+      $("n-role").onchange = fill;
+      fill();
+    }
+
+    async function loadUsers() {
+      const d = await api("/api/users");
+      users = d.users; perms = d.permissions; functions = d.functions;
+      if (!$("n-role").options.length) renderCreateForm();
+      const t = $("utable");
+      t.innerHTML = `<thead><tr><th>Utilisateur</th><th>Fonction</th><th class="c">Compte actif</th>${perms.map((p) => `<th class="c" title="${esc(p.label)}">${esc(SHORT[p.key] || p.key)}</th>`).join("")}<th></th></tr></thead>`;
+      const tb = mk("tbody");
+      for (const u of users) {
+        const self = u.username === me.username;
+        const tr = mk("tr", u.active ? "" : "state-off");
+        tr.innerHTML = `<td><b>${esc(u.lastName)} ${esc(u.firstName)}</b><span class="muted" style="display:block">${esc(u.initials)} · ${esc(u.username)}</span></td><td>${esc(u.roleLabel)}</td>`;
+        const tdA = mk("td", "c"); const a = mk("input"); a.type = "checkbox"; a.checked = u.active; a.disabled = self; a.title = self ? "Vous ne pouvez pas désactiver votre propre compte" : "Activer ou désactiver le compte";
+        a.onchange = () => patch(u.username, { active: a.checked }); tdA.appendChild(a); tr.appendChild(tdA);
+        for (const p of perms) {
+          const td = mk("td", "c"); const c = mk("input"); c.type = "checkbox"; c.checked = u.permissions.includes(p.key); c.title = p.label;
+          c.disabled = self && p.key === "manage_users";
+          c.onchange = () => patch(u.username, { permissions: perms.filter((q) => q.key === p.key ? c.checked : u.permissions.includes(q.key)).map((q) => q.key) });
+          td.appendChild(c); tr.appendChild(td);
+        }
+        const tdP = mk("td"); const b = mk("button", "btn"); b.textContent = "Mot de passe";
+        b.onclick = async () => {
+          const pwd = prompt(`Nouveau mot de passe pour ${u.firstName} ${u.lastName} (8 caractères minimum) :`);
+          if (!pwd) return;
+          try { await api(`/api/users/${u.username}/password`, { method: "POST", body: JSON.stringify({ password: pwd }) }); toast("Mot de passe modifié"); } catch (e) { toast(e.message, true); }
+        };
+        tdP.appendChild(b); tr.appendChild(tdP);
+        tb.appendChild(tr);
+      }
+      t.appendChild(tb);
+    }
+
+    async function patch(username, body) {
+      try { await api(`/api/users/${username}`, { method: "PATCH", body: JSON.stringify(body) }); toast("Enregistré"); }
+      catch (e) { toast(e.message, true); }
+      await loadUsers();
+    }
+
+    $("n-create").onclick = async () => {
+      try {
+        await api("/api/users", { method: "POST", body: JSON.stringify({
+          lastName: $("n-last").value, firstName: $("n-first").value, role: $("n-role").value,
+          initials: $("n-init").value, password: $("n-pass").value, permissions: checkedOps($("n-ops")),
+        }) });
+        toast("Utilisateur créé");
+        for (const id of ["n-last", "n-first", "n-init", "n-pass"]) $(id).value = "";
+        await loadUsers();
+      } catch (e) { toast(e.message, true); }
+    };
+
+    // ---- Tarification --------------------------------------------------------------
+    const catName = (c) => (c === "*" ? "Toutes les catégories" : c === "PS" ? "EF — Fauteuil Pullman (PS)" : `${c} — ${(categories.find((x) => x.code === c) || {}).label || ""}`);
+    const catOptions = (sel, withAll) => (withAll ? `<option value="*"${sel === "*" ? " selected" : ""}>Toutes les catégories</option>` : "") + categories.map((c) => `<option value="${c.code}"${sel === c.code ? " selected" : ""}>${esc(catName(c.code))}</option>`).join("");
+
+    function renderPrices() {
+      const t = $("ptable");
+      t.innerHTML = '<thead><tr><th>Depuis</th><th>Vers</th><th>Prix d\'un lit (€)</th><th>Prix de la cabine entière (€)</th><th></th></tr></thead>';
+      const tb = mk("tbody");
+      routes.forEach((r, i) => {
+        const tr = mk("tr");
+        tr.innerHTML = `<td><select data-k="from">${catOptions(r.from, true)}</select></td><td><select data-k="to">${catOptions(r.to, true)}</select></td>
+          <td><input type="number" min="0" step="0.01" data-k="bed" value="${r.bed ?? ""}" placeholder="à définir" /></td>
+          <td><input type="number" min="0" step="0.01" data-k="cabin" value="${r.cabin ?? ""}" placeholder="à définir" /></td><td></td>`;
+        const del = mk("button", "btn"); del.textContent = "Supprimer"; del.onclick = () => { readRoutes(); routes.splice(i, 1); renderPrices(); };
+        tr.lastChild.appendChild(del);
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+    }
+    function readRoutes() {
+      routes = [...$("ptable").querySelectorAll("tbody tr")].map((tr) => {
+        const v = (k) => tr.querySelector(`[data-k="${k}"]`).value;
+        return { from: v("from"), to: v("to"), bed: v("bed") === "" ? null : Number(v("bed")), cabin: v("cabin") === "" ? null : Number(v("cabin")) };
+      });
+    }
+    $("p-add").onclick = () => { readRoutes(); routes.push({ from: "PS", to: categories.find((c) => c.code !== "PS").code, bed: null, cabin: null }); renderPrices(); };
+    $("p-save").onclick = async () => {
+      readRoutes();
+      try {
+        const t = await api("/api/prices", { method: "PUT", body: JSON.stringify({ routes }) });
+        routes = t.routes; renderPrices(); metaPrices(t); toast("Tarification enregistrée");
+      } catch (e) { toast(e.message, true); }
+    };
+    const metaPrices = (t) => ($("p-meta").textContent = t.updatedAt ? `Dernière modification : ${t.updatedBy || "—"} · ${fmtDateTime(t.updatedAt)}. Les surclassements déjà effectués gardent leur prix.` : "Tarification d'origine (jamais modifiée).");
+
+    // ---- Plans de cabinage ---------------------------------------------------------
+    async function loadDepartures() {
+      const list = await api("/api/departures");
+      const t = $("dtable");
+      t.innerHTML = '<thead><tr><th>Départ</th><th>Navire · route</th><th>Passagers</th><th>Commandant</th><th>Commissaire</th><th></th></tr></thead>';
+      const tb = mk("tbody");
+      for (const d of list) {
+        const tr = mk("tr");
+        const when = new Date(d.departure).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+        tr.innerHTML = `<td><b>${esc(d.id)}</b><span class="muted" style="display:block">${esc(when)}${d.isDefault ? " · départ d'exemple" : ""}</span></td>
+          <td>${esc(d.vessel)}<span class="muted" style="display:block">${esc(d.route)}</span></td>
+          <td>${d.passengers} pax · ${d.bookings} dossiers<span class="muted" style="display:block">${d.cabins} installations</span></td>
+          <td><input data-k="captain" value="${esc(d.captain)}" maxlength="60" /></td>
+          <td><input data-k="purser" value="${esc(d.purser)}" maxlength="60" /></td><td></td>`;
+        tr.querySelectorAll("input").forEach((i) => { i.style.cssText = "font:inherit;padding:.35rem .45rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);width:100%"; });
+        const save = mk("button", "btn"); save.textContent = "Enregistrer";
+        save.onclick = async () => {
+          try {
+            await api(`/api/departures/${encodeURIComponent(d.id)}`, { method: "PATCH", body: JSON.stringify({ captain: tr.querySelector('[data-k=captain]').value, purser: tr.querySelector('[data-k=purser]').value }) });
+            toast("Noms enregistrés");
+          } catch (e) { toast(e.message, true); }
+        };
+        tr.lastChild.appendChild(save);
+        if (d.imported) {
+          const del = mk("button", "btn"); del.textContent = "Supprimer"; del.style.marginLeft = ".4rem";
+          del.onclick = async () => {
+            if (!confirm(`Supprimer le départ ${d.id} ?\nLes opérations de ce départ (embarquements, surclassements) seront perdues.`)) return;
+            try { await api(`/api/departures/${encodeURIComponent(d.id)}`, { method: "DELETE" }); toast("Départ supprimé"); await loadDepartures(); } catch (e) { toast(e.message, true); }
+          };
+          tr.lastChild.appendChild(del);
+        }
+        tb.appendChild(tr);
+      }
+      t.appendChild(tb);
+    }
+
+    $("pl-import").onclick = async () => {
+      const f = $("pl-file").files[0];
+      if (!f) return toast("Choisissez d'abord le fichier PDF du plan de cabinage", true);
+      const q = new URLSearchParams({ captain: $("pl-captain").value, purser: $("pl-purser").value, shipCode: $("pl-code").value });
+      $("pl-result").textContent = "Lecture du plan en cours…";
+      try {
+        const res = await fetch(`/api/departures/import?${q}`, { method: "POST", headers: { "Content-Type": "application/pdf" }, body: f });
+        const data = await res.json();
+        if (res.status === 401) document.dispatchEvent(new Event("unauthorized"));
+        if (!res.ok) throw new Error(data.error || "Import impossible");
+        const i = data.import, d = data.departure;
+        $("pl-result").innerHTML = `<b style="color:var(--empty)">Départ importé : ${esc(d.id)}</b> — ${esc(d.vessel)}, ${esc(d.route)}.<br>${i.lines} passagers dans ${i.bookings} dossiers, ${i.cabins} installations (dont ${i.inferredCabins} déduites des numéros manquants, à confirmer).` +
+          (i.warnings.length ? `<br><b>Contrôles :</b> ${i.warnings.map(esc).join(" · ")}` : "<br>Contrôle du résumé du PDF : tout concorde.");
+        $("pl-file").value = "";
+        await loadDepartures();
+      } catch (e) { $("pl-result").textContent = ""; toast(e.message, true); }
+    };
+
+    // ---- Démarrage -----------------------------------------------------------------
+    (async function start() {
+      try {
+        me = await api("/api/me");
+        $("who").textContent = `${me.name} · ${me.roleLabel}`;
+        const tabs = [];
+        if (me.permissions.includes("manage_users")) tabs.push(["users", "Utilisateurs et droits"]);
+        if (me.permissions.includes("manage_prices")) tabs.push(["prices", "Tarification"]);
+        if (me.permissions.includes("manage_plans")) tabs.push(["plans", "Plans de cabinage"]);
+        if (!tabs.length) { document.querySelector("main").innerHTML = "<p class='panel'>Votre compte n'a aucune opération d'administration.</p>"; return; }
+        $("tabs").innerHTML = tabs.map(([k, l], i) => `<button class="tab${i ? "" : " on"}" data-tab="${k}">${l}</button>`).join("");
+        const show = (k) => { for (const [x] of tabs) $("tab-" + x).hidden = x !== k; document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === k)); };
+        document.querySelectorAll(".tab").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
+        show(tabs[0][0]);
+        if (me.permissions.includes("manage_users")) await loadUsers();
+        if (me.permissions.includes("manage_plans")) await loadDepartures();
+        if (me.permissions.includes("manage_prices")) {
+          categories = await api("/api/categories").catch(() => []);
+          const t = await api("/api/prices");
+          routes = t.routes; renderPrices(); metaPrices(t);
+        }
+      } catch (e) { /* 401 géré par l'événement */ }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "COMMISSAIRE": {
+    "label": "Commissaire",
+    "permissions": [
+      "view",
+      "embark",
+      "upgrade",
+      "modify_upgrade",
+      "free_change",
+      "reports"
+    ]
+  },
+  "COMMERCIAL": {
+    "label": "Commercial",
+    "permissions": [
+      "view",
+      "upgrade",
+      "reports"
+    ]
+  },
+  "CHEF_RECEPTION": {
+    "label": "Chef de réception",
+    "permissions": [
+      "view",
+      "embark",
+      "upgrade",
+      "modify_upgrade",
+      "free_change",
+      "reports"
+    ]
+  },
+  "CABINIER": {
+    "label": "Cabinier",
+    "permissions": [
+      "view"
+    ]
+  },
+  "RESPONSABLE_CABINES": {
+    "label": "Responsable des cabines",
+    "permissions": [
+      "view",
+      "housekeeping",
+      "arrival"
+    ]
+  },
+  "ADMINISTRATEUR": {
+    "label": "Administrateur",
+    "permissions": [
+      "view",
+      "embark",
+      "upgrade",
+      "modify_upgrade",
+      "free_change",
+      "housekeeping",
+      "arrival",
+      "reports",
+      "manage_prices",
+      "manage_users",
+      "manage_plans"
+    ]
+  }
+}
