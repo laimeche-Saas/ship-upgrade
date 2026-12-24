@@ -81,30 +81,35 @@ app.get("/api/bookings", wrap(async (req, res) => {
   res.json(list);
 }));
 
-app.get("/api/bookings/:bookingNumber", wrap(async (req, res) => {
-  const b = await req.v.getBooking(req.params.bookingNumber);
+app.get("/api/bookings/:id", wrap(async (req, res) => {
+  const b = await req.v.getBooking(req.params.id);
   if (!b) return res.status(404).json({ error: "Booking introuvable" });
   res.json(b);
 }));
 
+// Passager sans installation, ajouté à la main : body { "lastName", "firstName", "bookingNumber", "gender" }
+app.post("/api/bookings", can("embark", "upgrade", "free_change"), wrap(async (req, res) => {
+  res.status(201).json(await req.v.addPassenger(req.body, req.user));
+}));
+
 // Options de surclassement : toutes les catégories, disponibilité réelle, prix, répartition par lit, lits en plus
-app.get("/api/bookings/:bookingNumber/upgrade-options", wrap(async (req, res) => {
-  res.json(await req.v.getUpgradeOptions(req.params.bookingNumber));
+app.get("/api/bookings/:id/upgrade-options", wrap(async (req, res) => {
+  res.json(await req.v.getUpgradeOptions(req.params.id));
 }));
 
 // Check-in / embarquement : body { "status": "CHECKED_IN" | "EMBARKED" }
-app.post("/api/bookings/:bookingNumber/status", can("embark"), wrap(async (req, res) => {
-  res.json(await req.v.setStatus(req.params.bookingNumber, req.body.status));
+app.post("/api/bookings/:id/status", can("embark"), wrap(async (req, res) => {
+  res.json(await req.v.setStatus(req.params.id, req.body.status));
 }));
 
 // Sexe des passagers (en attendant qu'il vienne du dossier de réservation) : body { "genders": { "1": "F", "2": "M" } }
-app.post("/api/bookings/:bookingNumber/gender", can("embark", "upgrade", "free_change"), wrap(async (req, res) => {
-  res.json(await req.v.setGenders(req.params.bookingNumber, req.body.genders));
+app.post("/api/bookings/:id/gender", can("embark", "upgrade", "free_change"), wrap(async (req, res) => {
+  res.json(await req.v.setGenders(req.params.id, req.body.genders));
 }));
 
 // Achat d'un lit supplémentaire dans la cabine déjà surclassée : body { "count": 1 }
-app.post("/api/bookings/:bookingNumber/add-bed", can("upgrade"), wrap(async (req, res) => {
-  res.json(await req.v.addBed(req.params.bookingNumber, { count: Number(req.body.count) || 1, actor: req.user }));
+app.post("/api/bookings/:id/add-bed", can("upgrade"), wrap(async (req, res) => {
+  res.json(await req.v.addBed(req.params.id, { count: Number(req.body.count) || 1, actor: req.user }));
 }));
 
 // ---- Installations et surclassements -------------------------------------------------------

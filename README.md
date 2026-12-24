@@ -63,6 +63,11 @@ L'identifiant peut être remplacé par les initiales. Les opérations de chaque 
 - Cabine exclusive (un dossier tient tous les lits ; le lit acheté non occupé reste RÉSERVÉ) ou partagée (réservée aux femmes ou aux hommes selon le sexe des occupants). Le sexe est dans `passengers[].gender` ; il doit venir du système de réservation.
 - États LP / LS / OP / OS pour les cabines et les suites seulement (pas les fauteuils).
 
+## Passagers : un par ligne, et sans installation
+- Un dossier de réservation est décortiqué : chaque passager est une ligne (`303475-2` = dossier 303475, passager 2), avec le même numéro de réservation ; il s'embarque, se surclasse et paie séparément.
+- Un passager sans installation (billet sans cabine ni fauteuil) s'ajoute à la main (nom, prénom, n° de réservation) avec le bouton « Sans installation » ; il peut viser toutes les classes aux mêmes prix. Son origine tarifaire est `NONE` (le prix `NONE → PS`, fauteuil acheté à bord, est à saisir dans la tarification).
+- Les identifiants d'API des passagers sont de la forme `<n° de réservation>-<n° de passager>`.
+
 ## Plusieurs départs
 Le départ d'exemple vient de `data/cabin-list.json`. D'autres départs s'importent depuis un plan de cabinage PDF (page Administration, onglet Plans de cabinage) ; le choix du départ se fait en haut de la page principale. L'API accepte `?dep=<id>` sur toutes les routes.
 

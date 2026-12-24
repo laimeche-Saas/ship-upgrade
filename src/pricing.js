@@ -3,7 +3,7 @@
  * Fichier : data/prices.json (variable d'environnement PRICES_FILE pour les tests).
  *
  * Chaque ligne : { from, to, bed, cabin }
- *   from  catégorie d'origine (PS = fauteuil « EF ») ou "*" pour toutes
+ *   from  catégorie d'origine (PS = fauteuil « EF », NONE = passager sans installation) ou "*" pour toutes
  *   to    catégorie visée ou "*" pour toutes
  *   bed   prix d'UN lit (vide = non vendu au lit)
  *   cabin prix de la cabine entière, tous les lits (vide = bed x nombre de lits)
@@ -41,7 +41,7 @@ function setRoutes(routes, actor) {
   const seen = new Set();
   const clean = routes.map((r, i) => {
     const from = String(r.from), to = String(r.to);
-    if (from !== "*" && !categories.includes(from)) throw httpError(400, `Ligne ${i + 1} : catégorie d'origine inconnue`);
+    if (from !== "*" && from !== "NONE" && !categories.includes(from)) throw httpError(400, `Ligne ${i + 1} : catégorie d'origine inconnue`);
     if (to !== "*" && !categories.includes(to)) throw httpError(400, `Ligne ${i + 1} : catégorie visée inconnue`);
     if (from === to && from !== "*") throw httpError(400, `Ligne ${i + 1} : un changement dans la même catégorie est gratuit (avec motif), pas de ligne à saisir`);
     if (seen.has(`${from}>${to}`)) throw httpError(400, `Ligne ${i + 1} : ${from} vers ${to} existe déjà`);

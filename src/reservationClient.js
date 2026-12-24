@@ -7,8 +7,11 @@
  *
  * MODÈLE
  *  - Une installation (cabine, suite, fauteuil) contient des LITS (7101A, 7101B…). Une suite = 1 grand lit, 2 personnes.
- *  - Une réservation contient N passagers (pax 1…N), chacun dans un lit, avec son SEXE (F/M, fourni par la réservation).
- *    Elle peut « tenir » des lits achetés sans passager (heldBeds) : ils restent RÉSERVÉS, même non occupés.
+ *  - Un dossier de réservation est DÉCORTIQUÉ : chaque passager est une ligne à part (id « 303475-2 » = dossier 303475, passager 2),
+ *    avec le même numéro de réservation. Il s'embarque, se surclasse et paie séparément ; il a son SEXE (F/M, fourni par la réservation).
+ *  - Un passager peut n'avoir AUCUNE installation (billet sans installation, catégorie d'origine « NONE ») : il peut acheter une
+ *    cabine, un fauteuil ou une suite à bord. Il peut être ajouté à la main (nom, prénom, n° de réservation).
+ *  - Un passager peut « tenir » des lits achetés sans occupant (heldBeds) : ils restent RÉSERVÉS, même non occupés.
  *
  *  - CABINE EXCLUSIVE : un seul dossier tient TOUS les lits (réservés ensemble, ou lits supplémentaires achetés),
  *    et toute suite occupée. Elle n'est jamais proposée à d'autres passagers.
@@ -52,10 +55,16 @@ function createVoyage(data) {
   const arrivalMs = () => Date.parse(data.departure.arrival);
 
   function _reset() {
-    bookings = clone(data.bookings);
-    for (const b of bookings) {
-      b.heldBeds = []; b.activePayments = []; b.accessCard = b.accessCard || null;
-      for (const p of b.passengers) p.gender = p.gender || null;
+    // Chaque ligne de passager devient une unité : on l'embarque, on la surclasse et on la facture séparément
+    bookings = [];
+    for (const bk of data.bookings) {
+      for (const p of bk.passengers) {
+        bookings.push({
+          id: `${bk.bookingNumber}-${p.n}`, bookingNumber: bk.bookingNumber, paxNo: p.n, paxTotal: bk.passengers.length,
+          name: bk.name, status: bk.status, accessCard: bk.accessCard || null, walkIn: false,
+          passengers: [{ n: p.n, bedId: p.bedId || null, gender: p.gender || null }], heldBeds: [], activePayments: [],
+        });
+      }
     }
     ledger = [];
     opSeq = 0;
@@ -76,7 +85,11 @@ function createVoyage(data) {
   const categoryOfBed = (bedId) => (bedToCabin.get(bedId) || {}).category || null;
   const cabinOfBed = (bedId) => (bedToCabin.get(bedId) || {}).id || null;
   const uniq = (a) => [...new Set(a)];
-  const findBooking = (n) => bookings.find((x) => x.bookingNumber === n);
+  /** Passager par identifiant (« 303475-2 ») ; un numéro de dossier suffit s'il n'a qu'un passager. */
+  const findBooking = (id) => bookings.find((x) => x.id === id) || (() => { const m = bookings.filter((x) => x.bookingNumber === id); return m.length === 1 ? m[0] : undefined; })();
+  /** Catégorie d'origine d'un passager : celle de son lit, ou « NONE » s'il n'a pas d'installation. */
+  const paxCategory = (p) => (p.bedId ? categoryOfBed(p.bedId) : "NONE");
+  const idFields = (b) => ({ bookingId: b.id, paxNo: b.paxNo, paxTotal: b.paxTotal });
   const findLine = (id) => ledger.find((e) => e.id === id);
   const who = (actor) => (actor ? { username: actor.username, name: actor.name, roleLabel: actor.roleLabel } : null);
   const round2 = (n) => Math.round(n * 100) / 100;
@@ -128,15 +141,19 @@ function createVoyage(data) {
     const held = b.heldBeds.map((bedId) => ({ bedId, cabinId: cabinOfBed(bedId), category: categoryOfBed(bedId) }));
     const all = [...pax, ...held];
     return {
+      id: b.id,
       bookingNumber: b.bookingNumber,
+      paxNo: b.paxNo,
+      paxTotal: b.paxTotal,
+      walkIn: !!b.walkIn,
       name: b.name,
       accessCard: b.accessCard,
       status: b.status,
       paxCount: pax.length,
       passengers: pax,
       heldBeds: held,
-      cabinIds: uniq(all.map((p) => p.cabinId)),
-      categories: uniq(all.map((p) => p.category)),
+      cabinIds: uniq(all.map((p) => p.cabinId).filter(Boolean)),
+      categories: uniq(all.map((p) => p.category).filter(Boolean)),
       original: b.original ? placement(b.original) : null,
       upgrade: presentUpgrade(b),
     };
@@ -151,7 +168,7 @@ function createVoyage(data) {
    * Retourne null si la même catégorie (c'est un changement gratuit) ou si aucun tarif n'est défini.
    */
   function quoteFor(passengers, to, extra = 0) {
-    const from = passengers.map((p) => categoryOfBed(p.bedId));
+    const from = passengers.map(paxCategory);
     const c = cur();
     if (from.every((x) => x === to)) return null;
     const perFrom = {};
@@ -204,8 +221,8 @@ function createVoyage(data) {
     const put = (bedId, o) => { if (!byBed.has(bedId)) byBed.set(bedId, []); byBed.get(bedId).push(o); };
     if (!voyage.ended) { // après l'arrivée, le navire est vide
       for (const b of bookings) {
-        for (const p of b.passengers) put(p.bedId, { bookingNumber: b.bookingNumber, name: b.name, n: p.n, gender: p.gender || null, status: b.status });
-        for (const id of b.heldBeds) put(id, { bookingNumber: b.bookingNumber, name: b.name, n: null, held: true, gender: null, status: b.status });
+        for (const p of b.passengers) if (p.bedId) put(p.bedId, { id: b.id, bookingNumber: b.bookingNumber, name: b.name, n: p.n, paxTotal: b.paxTotal, gender: p.gender || null, status: b.status });
+        for (const id of b.heldBeds) put(id, { id: b.id, bookingNumber: b.bookingNumber, name: b.name, n: null, held: true, gender: null, status: b.status });
       }
     }
     return cabinDefs.map((c) => {
@@ -315,6 +332,28 @@ function createVoyage(data) {
     return { ended: voyage.ended, endedAt: voyage.endedAt, auto: voyage.auto, releasedCount: voyage.released.length, arrival: data.departure.arrival, armed };
   }
 
+  // ---- Passager sans installation (billet acheté, pas de cabine ni de fauteuil) --------------------
+  /** Ajoute un passager à la main : nom, prénom, n° de réservation (le même pour tous les passagers d'un dossier). */
+  async function addPassenger({ lastName, firstName, bookingNumber, gender } = {}, actor = null) {
+    assertOpen();
+    const ln = String(lastName || "").trim(), fn = String(firstName || "").trim(), bn = String(bookingNumber || "").trim();
+    if (!ln || ln.length > 40) throw httpError(400, "Nom obligatoire (40 caractères maximum)");
+    if (!fn || fn.length > 40) throw httpError(400, "Prénom obligatoire (40 caractères maximum)");
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{2,19}$/.test(bn)) throw httpError(400, "Numéro de réservation obligatoire (3 à 20 caractères : lettres, chiffres, tiret)");
+    if (gender && gender !== "F" && gender !== "M") throw httpError(400, "Sexe invalide (F ou M attendu)");
+    const name = `${ln.toUpperCase()} ${fn}`;
+    if (bookings.some((x) => x.bookingNumber === bn && x.name.toLowerCase() === name.toLowerCase())) throw httpError(409, "Ce passager existe déjà dans ce dossier");
+    const paxNo = bookings.filter((x) => x.bookingNumber === bn).reduce((m, x) => Math.max(m, x.paxNo), 0) + 1;
+    const unit = {
+      id: `${bn}-${paxNo}`, bookingNumber: bn, paxNo, paxTotal: paxNo, name, status: STATUS.CHECKED_IN, accessCard: null, walkIn: true,
+      addedBy: who(actor), addedAt: new Date(clock()).toISOString(),
+      passengers: [{ n: paxNo, bedId: null, gender: gender || null }], heldBeds: [], activePayments: [],
+    };
+    bookings.push(unit);
+    for (const x of bookings.filter((x2) => x2.bookingNumber === bn)) x.paxTotal = paxNo;
+    return presentBooking(unit);
+  }
+
   // ---- Statuts et sexe des passagers ------------------------------------------------------
   async function setStatus(bookingNumber, newStatus) {
     const b = findBooking(bookingNumber);
@@ -353,12 +392,12 @@ function createVoyage(data) {
   function buildOptions(b, cabins, mode) {
     const base = b.original || b.passengers;
     const paxNumbers = b.passengers.map((p) => p.n);
-    const fromCats = base.map((p) => categoryOfBed(p.bedId));
+    const fromCats = base.map(paxCategory);
     const out = [];
     for (const cat of data.categories) {
       let price;
       if (mode === "paid") {
-        if (cat.code === "PS" || fromCats.every((x) => x === cat.code)) continue; // même catégorie : changement gratuit, avec motif
+        if ((cat.code === "PS" && !fromCats.every((x) => x === "NONE")) || fromCats.every((x) => x === cat.code)) continue; // même catégorie : changement gratuit, avec motif ; fauteuil : seulement pour un passager sans installation
         price = quoteFor(base, cat.code, 0);
       } else {
         price = freeQuote(cat.code);
@@ -442,8 +481,8 @@ function createVoyage(data) {
     if (free) {
       price = freeQuote(target.category);
     } else {
-      if (base.every((p) => categoryOfBed(p.bedId) === target.category)) throw httpError(409, "Même catégorie : c'est un changement gratuit, il exige un motif (choisissez « Changement gratuit »)");
-      if (target.category === "PS") throw httpError(409, "Un fauteuil n'est pas une destination de surclassement payant");
+      if (base.every((p) => paxCategory(p) === target.category)) throw httpError(409, "Même catégorie : c'est un changement gratuit, il exige un motif (choisissez « Changement gratuit »)");
+      if (target.category === "PS" && !base.every((p) => !p.bedId)) throw httpError(409, "Un fauteuil n'est une destination payante que pour un passager sans installation");
       price = quoteFor(base, target.category, extraBeds);
       if (!price) throw httpError(409, "Aucun tarif n'est défini pour ce surclassement : l'administrateur doit compléter la tarification");
     }
@@ -460,7 +499,7 @@ function createVoyage(data) {
     const opId = `OP-${String(++opSeq).padStart(4, "0")}`;
     const at = new Date(clock()).toISOString();
     const newLine = (type, extra) => {
-      const e = { id: `L${String(ledger.length + 1).padStart(3, "0")}`, opId, at, type, by: who(actor), bookingNumber: b.bookingNumber, name: b.name, paxCount: count, accessCard: b.accessCard || null, currency: cur(), ...extra };
+      const e = { id: `L${String(ledger.length + 1).padStart(3, "0")}`, opId, at, type, by: who(actor), bookingNumber: b.bookingNumber, ...idFields(b), name: b.name, paxCount: count, accessCard: b.accessCard || null, currency: cur(), ...extra };
       ledger.push(e);
       return e;
     };
@@ -486,14 +525,14 @@ function createVoyage(data) {
     const pay = newLine("PAYMENT", {
       kind: free ? "FREE_CHANGE" : "UPGRADE",
       motive: motiveInfo,
-      from: { cabinIds: uniq(fromP.map((p) => p.cabinId)), categories: uniq(fromP.map((p) => p.category)), layout: fromP.map(({ n, bedId }) => ({ n, bedId })) },
+      from: { cabinIds: uniq(fromP.map((p) => p.cabinId).filter(Boolean)), categories: uniq(base.map(paxCategory)), layout: fromP.map(({ n, bedId }) => ({ n, bedId })) },
       to: { cabinId: target.id, category: target.category, layout: toP.map(({ n, bedId }) => ({ n, bedId })), heldBeds, freeBedIds: spare.filter((id) => !heldBeds.includes(id)) },
       amount: price.total, detail: price.detail, unit: price.unit, extraAllowed: price.extraAllowed && !free, cancels: null,
     });
     b.activePayments = [pay.id];
 
     // Installations quittées : LS (à nettoyer), ou OS si le motif est « cabine hors service » et qu'elle est maintenant vide
-    const origin = uniq(fromP.map((p) => p.cabinId));
+    const origin = uniq(fromP.map((p) => p.cabinId).filter(Boolean));
     for (const c of computeCabins()) {
       if (!occupiedBefore.includes(c.id) && !(motiveInfo && motiveInfo.code === "CABINE_HORS_SERVICE" && origin.includes(c.id))) continue;
       if (c.housekeeping === null) continue;
@@ -533,7 +572,7 @@ function createVoyage(data) {
     const opId = `OP-${String(++opSeq).padStart(4, "0")}`;
     const line = {
       id: `L${String(ledger.length + 1).padStart(3, "0")}`, opId, at: new Date(clock()).toISOString(), type: "PAYMENT", kind: "EXTRA_BED", motive: null,
-      by: who(actor), bookingNumber: b.bookingNumber, name: b.name, paxCount: b.passengers.length, accessCard: b.accessCard || null, currency: cur(),
+      by: who(actor), bookingNumber: b.bookingNumber, ...idFields(b), name: b.name, paxCount: b.passengers.length, accessCard: b.accessCard || null, currency: cur(),
       from: upg.from,
       to: { cabinId: upg.to.cabinId, category: upg.to.category, layout: b.passengers.map(({ n, bedId }) => ({ n, bedId })), heldBeds: beds, freeBedIds: upg.freeBedIds.slice(count) },
       amount, detail: [{ label: "Lit supplémentaire", count, unit, total: amount }], unit, extraAllowed: true, cancels: null,
@@ -605,6 +644,7 @@ function createVoyage(data) {
       at: first.at,
       by: first.by,
       bookingNumber: first.bookingNumber,
+      bookingId: first.bookingId, paxNo: first.paxNo, paxTotal: first.paxTotal,
       name: first.name,
       accessCard: first.accessCard || null,
       paxCount: first.paxCount,
@@ -645,7 +685,7 @@ function createVoyage(data) {
       total: ledger.reduce((s, e) => s + e.amount, 0),
       activeUpgrades: bookings.filter((b) => b.activePayments.length).length,
       summary: {
-        bookings: bookings.length,
+        bookings: new Set(bookings.map((b) => b.bookingNumber)).size,
         passengers: pax(() => true),
         checkedInPassengers: pax((b) => b.status === STATUS.CHECKED_IN),
         embarkedPassengers: pax((b) => b.status === STATUS.EMBARKED),
@@ -667,7 +707,7 @@ function createVoyage(data) {
 
   return {
     data, STATUS, HOUSEKEEPING, MOTIVES, _reset, _setClock, qrText, getDeparture, getCategories, getPrices, getVoyage,
-    listBookings, getBooking, listCabins, setStatus, setGenders, getUpgradeOptions, assignCabin, addBed,
+    listBookings, getBooking, addPassenger, listCabins, setStatus, setGenders, getUpgradeOptions, assignCabin, addBed,
     setHousekeeping, cleanAll, processArrival, getOperation, getStatement,
   };
 }

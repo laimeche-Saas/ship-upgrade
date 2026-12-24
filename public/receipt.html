@@ -31,7 +31,7 @@
       // Lits : lit initial (libéré) -> nouveau lit (occupé)
       const rowsBeds = pay.to.layout.map((p) => {
         const init = pay.from.layout.find((x) => x.n === p.n);
-        return `<tr><td>Pax ${p.n}</td><td>${init ? esc(init.bedId) : "—"} <span class="sub">${o.kind === "EXTRA_BED" ? "lit d'origine" : "libéré"}</span></td><td><b>${esc(p.bedId)}</b> <span class="sub">occupé</span></td></tr>`;
+        return `<tr><td>Pax ${p.n}</td><td>${init && init.bedId ? esc(init.bedId) : "Sans installation"} <span class="sub">${o.kind === "EXTRA_BED" ? "lit d'origine" : "libéré"}</span></td><td><b>${esc(p.bedId)}</b> <span class="sub">occupé</span></td></tr>`;
       }).join("");
       const beds = rowsBeds + pay.to.heldBeds.map((id) => `<tr><td>Lit supplémentaire</td><td>—</td><td><b>${esc(id)}</b> <span class="sub">acheté</span></td></tr>`).join("");
       const freeText = pay.to.freeBedIds.length
@@ -60,8 +60,8 @@
           <div class="meta">
             <p><span>Date et heure</span>${esc(fmtDateTime(o.at))}</p>
             <p><span>Opérateur</span>${esc(o.by ? o.by.name + " · " + o.by.roleLabel : "")}</p>
-            <p><span>Dossier (booking)</span><b>${esc(o.bookingNumber)}</b></p>
-            <p><span>Passager (dossier)</span>${esc(o.name)} · ${o.paxCount} pax</p>
+            <p><span>Dossier (réservation) · passager</span><b>${esc(o.bookingNumber)}</b> · Pax ${o.paxNo}/${o.paxTotal}</p>
+            <p><span>Passager</span>${esc(o.name)}</p>
             <p><span>Nature</span><b>${esc(title)}</b></p>
             ${o.motive ? `<p style="grid-column:1/-1"><span>Motif du changement gratuit</span>${esc(o.motive.label)}${o.motive.protocol ? ` · <b>bon de protocole n° ${esc(o.motive.protocol)}</b>` : ""}${o.motive.note ? ` · ${esc(o.motive.note)}` : ""}</p>` : ""}
             <p><span>N° carte d'accès</span>${o.accessCard ? esc(o.accessCard) : '<span class="card-field"></span>'}</p>

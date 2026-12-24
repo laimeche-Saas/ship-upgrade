@@ -20,7 +20,7 @@
           <td>${i + 1}</td>
           <td><b>${esc(e.numbers.R)}</b><span class="sub">${esc(fmtDateTime(e.at))}</span></td>
           <td>${cancel ? "Annulation" : esc(KIND_LABEL[e.kind])}${cancel ? `<span class="sub">${esc(KIND_LABEL[e.kind])}</span>` : ""}${e.motive ? `<span class="sub">Motif : ${esc(motiveText(e))}</span>` : ""}</td>
-          <td><b>${esc(e.bookingNumber)}</b><span class="sub">${esc(e.name)} · ${e.paxCount} pax</span></td>
+          <td><b>${esc(e.bookingNumber)}</b> · Pax ${e.paxNo}/${e.paxTotal}<span class="sub">${esc(e.name)}</span></td>
           <td>${e.accessCard ? esc(e.accessCard) : '<span class="card-field"></span>'}</td>
           <td>${esc(describe(e))}<span class="sub">${esc(bedsText(e))}</span></td>
           <td>${esc(e.by ? e.by.name : "")}<span class="sub">${esc(e.by ? e.by.roleLabel : "")}</span></td>

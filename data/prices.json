@@ -1,17 +1,41 @@
 {
   "currency": "EUR",
-  "notes": "Tarification des surclassements PAYANTS. 'bed' = prix d'UN lit ; 'cabin' = prix de la cabine entière (tous les lits, cabine exclusive). 'from' / 'to' = * : toutes les catégories. L'ordre de priorité : (origine, destination) exacte, puis (*, destination), puis (origine, *), puis (*, *). Les fauteuils (PS, « EF ») ne sont une destination payante que si une ligne le prévoit explicitement. Si 'bed' est vide et 'cabin' renseigné, seule la cabine entière est vendue (suites). Un changement dans la même catégorie n'est jamais un surclassement : c'est un changement gratuit, avec motif.",
-  "updatedAt": null,
-  "updatedBy": null,
+  "notes": "Tarification des surclassements PAYANTS. 'bed' = prix d'UN lit ; 'cabin' = prix de la cabine entière (tous les lits, cabine exclusive). 'from' / 'to' = * : toutes les catégories. L'ordre de priorité : (origine, destination) exacte, puis (*, destination), puis (origine, *), puis (*, *). Les fauteuils (PS, « EF ») ne sont une destination payante que si une ligne le prévoit explicitement. Si 'bed' est vide et 'cabin' renseigné, seule la cabine entière est vendue (suites). Un changement dans la même catégorie n'est jamais un surclassement : c'est un changement gratuit, avec motif. Origine NONE = passager sans installation (billet sans cabine ni fauteuil) ; NONE -> PS (fauteuil acheté à bord) est à tarifer.",
+  "updatedAt": "2026-12-24T18:46:38.181Z",
+  "updatedBy": "Démo ADMIN",
   "routes": [
     {
-      "from": "*",
-      "to": "*",
+      "from": "NONE",
+      "to": "A2E",
       "bed": 50,
-      "cabin": null
+      "cabin": 100
+    },
+    {
+      "from": "NONE",
+      "to": "A4E",
+      "bed": 50,
+      "cabin": 200
     },
     {
       "from": "*",
+      "to": "A6E",
+      "bed": null,
+      "cabin": 200
+    },
+    {
+      "from": "NONE",
+      "to": "B2I",
+      "bed": 50,
+      "cabin": 100
+    },
+    {
+      "from": "PS",
+      "to": "B4I",
+      "bed": 50,
+      "cabin": 100
+    },
+    {
+      "from": "PS",
       "to": "A6E",
       "bed": null,
       "cabin": 200

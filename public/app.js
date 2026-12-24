@@ -46,6 +46,7 @@ const hhmm = (x) => x.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-
 const shortName = (n) => (n.length > 11 ? n.slice(0, 10) + "…" : n);
 const bedName = (bed) => (bed.label === "fauteuil" ? `Fauteuil ${bed.id}` : bed.label === "grand lit" ? `Grand lit ${bed.id}` : `Lit ${bed.id}`);
 const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+const initialsOf = (name) => String(name || "?").split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
 const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
 
 function toast(message, isError = false) {
@@ -84,7 +85,10 @@ document.addEventListener("unauthorized", () => showLogin(started ? "Session exp
 
 /** Affiche ce que l'utilisateur a le droit de faire (relu toutes les 30 s : l'administrateur peut changer ses opérations). */
 function applyRole() {
-  $("who").textContent = `${me.name} · ${me.roleLabel}`;
+  $("who-name").textContent = me.name;
+  $("who-role").textContent = me.roleLabel;
+  $("avatar").textContent = initialsOf(me.name);
+  $("add-pax").hidden = !(can("embark") || can("upgrade") || can("free_change"));
   $("clean-all").hidden = !can("housekeeping");
   $("arrival").hidden = !(can("arrival") && !voyage.ended);
   $("lnk-statement").hidden = !can("reports");
@@ -92,10 +96,10 @@ function applyRole() {
   $("hint").textContent = !can("view")
     ? "Votre compte n'a pas l'opération « consulter » : demandez-la à l'administrateur."
     : can("upgrade") || can("modify_upgrade")
-      ? "Cliquez sur un dossier à gauche pour le surclasser, ou sur une installation pour voir ses lits."
+      ? "Cliquez sur un passager à gauche pour le surclasser, ou sur une installation pour voir ses lits."
       : can("housekeeping")
         ? "Cliquez sur une cabine pour changer son état (LP, LS, OS)."
-        : "Cliquez sur un dossier ou une installation pour voir le détail (consultation).";
+        : "Cliquez sur un passager ou une installation pour voir le détail (consultation).";
 }
 
 async function init() {
@@ -157,10 +161,37 @@ async function loadVoyage() {
   }
 }
 
+let revenue = null; // recette nette (opération « états et reçus »)
+
 async function refresh() {
   [bookings, cabins] = await Promise.all([api("/api/bookings"), api("/api/cabins")]);
+  revenue = null;
+  if (can("reports")) { try { revenue = await api("/api/statement"); } catch (e) { /* non autorisé */ } }
   renderPassengers();
   renderCabins();
+  renderKpis();
+}
+
+/** Indicateurs en haut de l'écran. */
+function renderKpis() {
+  const embarked = bookings.filter((b) => b.status === "EMBARKED").length;
+  const numbers = new Set(bookings.map((b) => b.bookingNumber)).size;
+  $("kpi-pax").textContent = `${embarked} / ${bookings.length}`;
+  $("kpi-pax-sub").textContent = `${numbers} dossiers · ${bookings.filter((b) => !b.cabinIds.length).length} sans installation`;
+  const lp = cabins.filter((c) => c.housekeeping === "LP" && c.state === "EMPTY").length;
+  const all = cabins.filter((c) => c.housekeeping !== null).length;
+  $("kpi-cab").textContent = lp;
+  $("kpi-cab-sub").textContent = `sur ${all} cabines et suites · ${cabins.filter((c) => c.housekeeping === "LS").length} à nettoyer`;
+  const ups = bookings.filter((b) => b.upgrade);
+  $("kpi-up").textContent = ups.length;
+  $("kpi-up-sub").textContent = `${ups.filter((b) => b.upgrade.kind === "FREE_CHANGE").length} gratuits · ${ups.filter((b) => b.upgrade.kind !== "FREE_CHANGE").length} payants`;
+  if (revenue) {
+    $("kpi-rev").textContent = eur(revenue.total, revenue.currency);
+    $("kpi-rev-sub").textContent = `${revenue.lines.length} ligne${revenue.lines.length > 1 ? "s" : ""} au registre`;
+  } else {
+    $("kpi-rev").textContent = "—";
+    $("kpi-rev-sub").textContent = "opération « états et reçus » requise";
+  }
 }
 
 // ---- Liste des dossiers (gauche) -----------------------------------------------------
@@ -169,25 +200,27 @@ function renderPassengers() {
   list.innerHTML = "";
   const q = query.trim().toLowerCase();
   const shown = bookings.filter(
-    (b) => (filter === "ALL" || b.status === filter) && (!q || b.name.toLowerCase().includes(q) || b.bookingNumber.includes(q))
+    (b) => (filter === "ALL" || b.status === filter) && (!q || b.name.toLowerCase().includes(q) || b.bookingNumber.toLowerCase().includes(q))
   );
   $("pax-count").textContent = `${shown.length} / ${bookings.length}`;
 
   for (const b of shown) {
     const li = document.createElement("li");
-    const card = mk("button", "pax" + (b.bookingNumber === dlgNumber ? " selected" : ""));
-    const where = b.cabinIds.length ? `${b.categories.join("/")} · ${b.cabinIds.join(", ")}` : "Sans installation";
+    const card = mk("button", "pax" + (b.id === dlgNumber ? " selected" : ""));
+    const where = b.cabinIds.length ? `<span class="where">${esc(b.categories.join("/"))} · ${esc(b.cabinIds.join(", "))}</span>` : '<span class="none">Sans installation</span>';
+    const tags = (b.upgrade ? `<span class="tag">${esc(TAG[b.upgrade.kind])}</span>` : "") + (b.walkIn ? '<span class="tag walk">ajouté</span>' : "");
     card.innerHTML = `
-      <span class="pax-name">${esc(b.name)}${b.upgrade ? `<span class="tag">${esc(TAG[b.upgrade.kind])}</span>` : ""}</span>
-      <span class="pax-meta">
-        <span>${esc(b.bookingNumber)} · ${esc(where)} · ${b.paxCount} pax</span>
-        <span class="badge ${b.status}">${STATUS_LABEL[b.status]}</span>
-      </span>`;
-    card.onclick = () => openDialog(b.bookingNumber);
+      <span class="av ${b.status}">${esc(initialsOf(b.name))}</span>
+      <span class="pbody">
+        <span class="pname">${esc(b.name)}${tags}</span>
+        <span class="pmeta">Dossier ${esc(b.bookingNumber)} · Pax ${b.paxNo}/${b.paxTotal} · ${where}</span>
+      </span>
+      <span class="badge ${b.status}">${STATUS_LABEL[b.status]}</span>`;
+    card.onclick = () => openDialog(b.id);
     li.appendChild(card);
     list.appendChild(li);
   }
-  if (!shown.length) list.innerHTML = "<li class='muted'>Aucun dossier pour ce filtre.</li>";
+  if (!shown.length) list.innerHTML = "<li class='muted' style='padding:.8rem'>Aucun passager pour ce filtre.</li>";
 }
 
 // ---- Plan du navire --------------------------------------------------------------------
@@ -320,8 +353,8 @@ function renderCabins() {
 
 // La taille des tuiles s'ajuste à la largeur disponible ; « + » et « − » la modifient
 function fitShip() {
-  const avail = $("ship-scroll").clientWidth;
-  baseTile = Math.max(18, Math.min(60, Math.floor((avail - 175) / (maxCols + 2)) - 3));
+  const avail = $("ship-scroll").clientWidth - 34; // moins le remplissage du cadre
+  baseTile = Math.max(16, Math.min(60, Math.floor((avail - 212) / (maxCols + 2)) - 3));
   applyTile();
 }
 function applyTile() {
@@ -341,7 +374,7 @@ function showCabin(cabinId) {
   body.innerHTML = "";
   if (!seat) {
     const gl = { F: "femmes", M: "hommes" };
-    const txt = c.occupancy === "EXCLUSIVE" ? "<b>Cabine EXCLUSIVE</b> : un seul dossier tient tous les lits, aucun lit ne peut être remis en vente à bord."
+    const txt = c.occupancy === "EXCLUSIVE" ? "<b>Cabine EXCLUSIVE</b> : un seul dossier de réservation tient tous les lits, aucun lit ne peut être remis en vente à bord."
       : c.occupancy === "SHARED" && gl[c.gender] ? `<b>Cabine PARTAGÉE réservée aux ${gl[c.gender]}</b>${c.freeBeds ? ` : ${plural(c.freeBeds, "lit")} libre${c.freeBeds > 1 ? "s" : ""}, vendable${c.freeBeds > 1 ? "s" : ""} uniquement à des ${gl[c.gender]}` : " : complète"}.`
       : c.occupancy === "SHARED" ? `<b>Cabine PARTAGÉE</b> : ${c.gender === "MIXED" ? "occupants de sexes différents" : "sexe des occupants non renseigné"}, les lits libres ne sont pas vendables.`
       : "";
@@ -467,7 +500,9 @@ const openReceipt = (opId) => window.open(`/receipt.html?op=${opId}&dep=${encode
 
 function installationBlocks(booking) {
   const groups = [];
+  const none = [];
   for (const p of booking.passengers) {
+    if (!p.cabinId) { none.push(p); continue; }
     let g = groups.find((x) => x.cabinId === p.cabinId);
     if (!g) groups.push((g = { cabinId: p.cabinId, category: p.category, pax: [], held: [] }));
     g.pax.push(p);
@@ -478,6 +513,11 @@ function installationBlocks(booking) {
     g.held.push(h);
   }
   const wrap = mk("div");
+  for (const p of none) {
+    const row = mk("div", "now none");
+    row.innerHTML = `<b>Sans installation</b><span class="muted">billet sans cabine ni fauteuil : peut acheter une installation à bord</span>`;
+    wrap.appendChild(row);
+  }
   for (const g of groups) {
     const row = mk("div", "now");
     row.innerHTML = `<b>${kind(g.category)} ${esc(g.cabinId)}</b><span class="muted">${esc(catLabel(g.category))} (${esc(g.category)})</span>
@@ -498,7 +538,7 @@ function cardPrice(o) {
   return `${eur(q.total, q.currency)}${full}`;
 }
 
-/** Disponibilité réelle de la catégorie : « 0 disponible » quand aucun lit ne peut être attribué à ce dossier. */
+/** Disponibilité réelle de la catégorie : « 0 disponible » quand aucun lit ne peut être attribué à ce passager. */
 function availText(o) {
   if (!o.cabinCount) return `<span class="avail zero">0 disponible</span>${o.hint ? ` <span class="muted">· ${esc(o.hint)}</span>` : ""}`;
   const n = o.cabinCount;
@@ -528,8 +568,8 @@ function genderBox(b) {
     save.textContent = "Enregistrer";
     save.onclick = async () => {
       try {
-        await api(`/api/bookings/${b.bookingNumber}/gender`, { method: "POST", body: JSON.stringify({ genders: Object.fromEntries(sels.map(([n, s2]) => [n, s2.value])) }) });
-        dlgData = await api(`/api/bookings/${b.bookingNumber}/upgrade-options`);
+        await api(`/api/bookings/${b.id}/gender`, { method: "POST", body: JSON.stringify({ genders: Object.fromEntries(sels.map(([n, s2]) => [n, s2.value])) }) });
+        dlgData = await api(`/api/bookings/${b.id}/upgrade-options`);
         await refresh();
         renderDialog();
       } catch (e) { toast(e.message, true); }
@@ -549,7 +589,8 @@ function genderBox(b) {
 function renderDialog() {
   const { booking: b } = dlgData;
   $("dlg-name").textContent = b.name;
-  $("dlg-sub").textContent = `Dossier ${b.bookingNumber} · ${STATUS_LABEL[b.status]} · ${plural(b.paxCount, "passager")}${b.accessCard ? " · carte " + b.accessCard : ""}`;
+  $("dlg-av").textContent = initialsOf(b.name);
+  $("dlg-sub").textContent = `Dossier ${b.bookingNumber} · Passager ${b.paxNo} sur ${b.paxTotal} · ${STATUS_LABEL[b.status]}${b.accessCard ? " · carte " + b.accessCard : ""}`;
   const body = $("dlg-body");
   body.innerHTML = "";
   if (result) return renderDone(body);
@@ -575,7 +616,7 @@ function renderDialog() {
       <p class="big" style="margin:.15rem 0">${esc(describe(u))} · ${eur(u.amount, u.currency)}</p>
       <p class="muted" style="margin:0">${esc(beds)}</p>
       ${u.motive ? `<p class="muted" style="margin:.2rem 0 0"><b>Motif :</b> ${esc(motiveText(u))}</p>` : ""}
-      <p class="muted" style="margin:.3rem 0 .6rem">${u.exclusive ? "<b>Cabine exclusive</b> : tous les lits sont pris par ce dossier."
+      <p class="muted" style="margin:.3rem 0 .6rem">${u.exclusive ? "<b>Cabine exclusive</b> : tous les lits sont pris par ce passager (ou son dossier)."
         : u.freeBedIds.length ? `<b>${plural(u.freeBedIds.length, "lit")} libre${u.freeBedIds.length > 1 ? "s" : ""}</b> dans la cabine : ${esc(u.freeBedIds.join(", "))}${u.shared ? " (cabine partagée)" : ""}.`
         : "Cabine partagée avec d'autres passagers : aucun lit libre."}</p>`;
     const btns = mk("div", "btns");
@@ -620,7 +661,7 @@ function renderDialog() {
     if (can("embark")) {
       const btn = mk("button", "btn primary");
       btn.textContent = next === "CHECKED_IN" ? "Faire le check-in" : "Embarquer le passager";
-      btn.onclick = () => changeStatus(b.bookingNumber, next);
+      btn.onclick = () => changeStatus(b.id, next);
       n.appendChild(btn);
     } else {
       n.innerHTML += `<p class="muted" style="margin:0">Le check-in et l'embarquement ne sont pas activés pour votre compte (${esc(me.roleLabel)}).</p>`;
@@ -725,7 +766,7 @@ function renderDialog() {
   if (max > 0) {
     const s4 = mk("div", "step");
     s4.innerHTML = `<h3>Lits supplémentaires</h3>
-      <p class="muted" style="margin:0 0 .3rem">Le dossier prend ${plural(b.paxCount, "lit")}. Prendre tous les lits rend la cabine <b>exclusive</b> (les lits non occupés restent RÉSERVÉS). Sinon la cabine devient <b>partagée</b> : les lits restants ne pourront être vendus qu'à des passagers du même sexe.</p>`;
+      <p class="muted" style="margin:0 0 .3rem">Le passager prend ${plural(b.paxCount, "lit")}. Prendre tous les lits rend la cabine <b>exclusive</b> (les lits non occupés restent RÉSERVÉS). Sinon la cabine devient <b>partagée</b> : les lits restants ne pourront être vendus qu'à des passagers du même sexe.</p>`;
     const st = mk("div", "stepper");
     const minus = mk("button"); minus.textContent = "−"; minus.setAttribute("aria-label", "Un lit de moins"); minus.onclick = () => { extra = Math.max(0, extra - 1); renderDialog(); };
     const out = mk("output"); out.textContent = extra;
@@ -742,10 +783,10 @@ function renderDialog() {
   const genders = [...new Set(b.passengers.map((p) => p.gender))];
   const who = genders.length === 1 && genders[0] === "F" ? "femmes" : genders.length === 1 && genders[0] === "M" ? "hommes" : "";
   const seatOrSuite = opt.category === "PS" || opt.category === "A6E";
-  const outcome = seatOrSuite ? (opt.category === "A6E" ? "<b>Suite exclusive</b> pour ce dossier" : "")
+  const outcome = seatOrSuite ? (opt.category === "A6E" ? "<b>Suite exclusive</b> pour ce passager" : "")
     : chosen.shared ? `Cabine partagée réservée aux ${who}${left.length ? "" : " : elle sera complète"}`
     : left.length ? `<b>${plural(left.length, "lit")} resteront libres</b> (${esc(left.join(", "))}) : cabine <b>partagée</b>${who ? ` réservée aux ${who}` : ""}`
-    : "<b>Cabine exclusive</b> pour ce dossier";
+    : "<b>Cabine exclusive</b> pour ce passager";
   const bar = mk("div", "confirm");
   bar.innerHTML = `<div>
       <div class="muted">${kind(opt.category)} ${esc(chosen.id)} · ${esc(opt.label)}</div>
@@ -831,7 +872,7 @@ function renderDone(body) {
     <p class="big" style="margin:.2rem 0">${title}</p>
     <p class="muted" style="margin:0">${esc(bedsText(pay))}</p>
     ${motiveLine}
-    <p class="muted" style="margin:.3rem 0 0">${pay.to.freeBedIds.length ? `${plural(pay.to.freeBedIds.length, "lit")} libre${pay.to.freeBedIds.length > 1 ? "s" : ""} : ${esc(pay.to.freeBedIds.join(", "))}` : "<b>Cabine exclusive</b> pour ce dossier"}${freed.length ? ` · À nettoyer (LS) : ${esc(freed.join(", "))}` : ""}${outOfService.length ? ` · Hors service (OS) : ${esc(outOfService.join(", "))}` : ""}</p>
+    <p class="muted" style="margin:.3rem 0 0">${pay.to.freeBedIds.length ? `${plural(pay.to.freeBedIds.length, "lit")} libre${pay.to.freeBedIds.length > 1 ? "s" : ""} : ${esc(pay.to.freeBedIds.join(", "))}` : "<b>Cabine exclusive</b> pour ce passager"}${freed.length ? ` · À nettoyer (LS) : ${esc(freed.join(", "))}` : ""}${outOfService.length ? ` · Hors service (OS) : ${esc(outOfService.join(", "))}` : ""}</p>
     <table class="ledger"><tbody>${rows}</tbody>
       <tfoot><tr><td colspan="2">${o.isModification ? "Net à encaisser (a + b + c)" : "Total à encaisser"}</td><td class="amt">${eur(o.net, o.currency)}</td></tr></tfoot></table>`;
   const btns = mk("div", "btns");
@@ -866,7 +907,7 @@ document.querySelectorAll(".filters button").forEach((btn) => {
 $("search").oninput = (e) => { query = e.target.value; renderPassengers(); };
 $("dlg-close").onclick = closeDialog;
 $("cdlg-close").onclick = () => $("cdlg").close();
-for (const id of ["dlg", "cdlg"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
+for (const id of ["dlg", "cdlg", "pdlg"]) $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).close(); });
 $("dlg").addEventListener("close", () => { dlgNumber = null; modifying = false; renderPassengers(); });
 $("zoom-in").onclick = () => { zoom = Math.min(2.2, zoom * 1.2); applyTile(); };
 $("zoom-out").onclick = () => { zoom = Math.max(0.6, zoom / 1.2); applyTile(); };
@@ -878,6 +919,25 @@ $("wide").onclick = () => {
   fitShip();
 };
 $("clean-all").onclick = cleanAll;
+$("add-pax").onclick = () => {
+  for (const id of ["p-last", "p-first", "p-book"]) $(id).value = "";
+  $("p-gender").value = "";
+  $("p-err").textContent = "";
+  $("pdlg").showModal();
+  $("p-last").focus();
+};
+$("pdlg-close").onclick = $("p-cancel").onclick = () => $("pdlg").close();
+$("p-save").onclick = async () => {
+  try {
+    const b = await api("/api/bookings", { method: "POST", body: JSON.stringify({
+      lastName: $("p-last").value, firstName: $("p-first").value, bookingNumber: $("p-book").value, gender: $("p-gender").value || null,
+    }) });
+    $("pdlg").close();
+    toast(`${b.name} ajouté (dossier ${b.bookingNumber}, passager ${b.paxNo}/${b.paxTotal}) : sans installation`);
+    await refresh();
+    openDialog(b.id);
+  } catch (e) { $("p-err").textContent = e.message; }
+};
 $("arrival").onclick = simulateArrival;
 $("logout").onclick = doLogout;
 $("l-go").onclick = doLogin;

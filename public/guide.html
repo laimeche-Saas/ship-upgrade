@@ -42,7 +42,8 @@
       <li><a href="#s3">L'écran principal</a></li>
       <li><a href="#s4">Lire le plan du navire</a></li>
       <li><a href="#s5">États des cabines (LP, LS, OP, OS)</a></li>
-      <li><a href="#s6">Check-in et embarquement</a></li>
+      <li><a href="#s6">Check-in et embarquement, passager par passager</a></li>
+      <li><a href="#s6b">Passagers sans installation</a></li>
       <li><a href="#s7">Surclasser un passager</a></li>
       <li><a href="#s8">Lits, cabines exclusives et partagées</a></li>
       <li><a href="#s9">Changement gratuit (0 €) avec motif</a></li>
@@ -84,7 +85,8 @@
   <h2 id="s3">3. L'écran principal</h2>
   <ul>
     <li><b>En-tête</b> : la liste <b>Départ</b> pour choisir la traversée (chaque départ a ses propres dossiers, cabines et opérations), puis la route, le navire, la date et l'heure de départ et d'arrivée et, à droite, vos liens : <i>État journalier</i>, <i>Administration</i> (selon vos opérations), <i>Guide</i>.</li>
-    <li><b>À gauche</b> : la liste des dossiers. Recherchez par nom ou par numéro de booking, filtrez par statut. Cliquer sur un dossier ouvre sa fenêtre.</li>
+    <li><b>Indicateurs</b> (bandeau du haut) : passagers embarqués, cabines LP disponibles, surclassements et changements en cours, recette nette (selon vos opérations).</li>
+    <li><b>À gauche</b> : la liste des <b>passagers</b>, une ligne par passager (un dossier de 3 passagers occupe 3 lignes, avec le même numéro de réservation et « Pax 1/3 », « Pax 2/3 », « Pax 3/3 »). Recherchez par nom ou par numéro de réservation, filtrez par statut. Cliquer sur une ligne ouvre la fenêtre de ce passager. Le bouton <b>Sans installation</b> ajoute un passager (section 6 bis).</li>
     <li><b>À droite</b> : le plan du navire. Les boutons <b>− / Ajuster / +</b> changent la taille des cabines, <b>Plan seul</b> cache la liste pour agrandir le navire.</li>
     <li>La page se rafraîchit toute seule toutes les 30 secondes (vous voyez les changements des autres utilisateurs).</li>
   </ul>
@@ -113,15 +115,25 @@
   <p>Le <b>responsable des cabines</b> change l'état : cliquez sur une cabine, puis sur LP, LS ou OS. OP ne se règle pas à la main. Une cabine quittée par un passager surclassé ou déplacé passe automatiquement en <b>LS</b>.</p>
 
   <h2 id="s6">6. Check-in et embarquement</h2>
-  <p>Un passager ne peut être surclassé qu'<b>embarqué</b>. Ouvrez son dossier : si le statut est « Réservé », cliquez sur <b>Faire le check-in</b>, puis sur <b>Embarquer le passager</b> (opération « Embarquer »). Dès l'embarquement, ses lits passent en rouge.</p>
+  <p>Chaque dossier de réservation est <b>décortiqué</b> : ses passagers sont affichés séparément, avec le même numéro de réservation, et chacun s'<b>embarque, se surclasse et paie séparément</b>. Un passager ne peut être surclassé qu'<b>embarqué</b>. Ouvrez la ligne du passager : si le statut est « Réservé », cliquez sur <b>Faire le check-in</b>, puis sur <b>Embarquer le passager</b> (opération « Embarquer »). Dès l'embarquement, ses lits passent en rouge.</p>
+
+  <h2 id="s6b">6 bis. Passagers sans installation</h2>
+  <p>Certains passagers ont acheté un billet <b>sans cabine ni fauteuil</b> et souhaitent acheter une installation à bord. Ils ne figurent pas dans le plan de cabinage : saisissez-les (opération « Embarquer », « Surclasser » ou « Changement gratuit »).</p>
+  <ol>
+    <li>Cliquez sur <b>Sans installation</b> au-dessus de la liste.</li>
+    <li>Saisissez le <b>nom</b>, le <b>prénom</b>, le <b>numéro de réservation</b> et le sexe, puis <b>Ajouter le passager</b>. Si le numéro de réservation existe déjà, le passager est ajouté à ce dossier (même numéro, ligne séparée).</li>
+    <li>Le passager apparaît dans la liste de gauche avec <b>« Sans installation »</b> et le statut Checked-in. Embarquez-le, puis surclassez-le comme les autres passagers (section 7).</li>
+    <li>Il peut viser <b>toutes les classes</b> : cabines A2E, A4E, B2I, B4I, suites P1 à P6, et le fauteuil (EF). <b>Les prix sont les mêmes</b> : 50 € le lit, 200 € la suite ; le prix d'un fauteuil acheté à bord (origine « Sans installation » vers EF) est à saisir par l'administrateur dans la tarification.</li>
+  </ol>
+  <div class="note">Ces passagers ajoutés à la main sont gardés en mémoire avec le reste des opérations du départ (version de démonstration).</div>
 
   <h2 id="s7">7. Surclasser un passager</h2>
   <p>Il existe <b>deux types de changement d'installation</b> : le <b>surclassement payant</b> et le <b>changement gratuit (0 €)</b> avec motif (section 9). Dans la fenêtre du dossier, deux onglets permettent de choisir (selon vos opérations).</p>
   <ol>
-    <li>Cliquez sur le dossier à gauche : la fenêtre affiche l'<b>installation actuelle</b>, avec le lit de chaque passager, et le <b>sexe des passagers</b>.</li>
+    <li>Cliquez sur le passager à gauche : la fenêtre affiche son <b>installation actuelle</b> (ou « Sans installation »), son lit, et son <b>sexe</b>.</li>
     <li><b>Sexe des passagers</b> : il vient du dossier de réservation. En attendant le branchement au système de réservation, choisissez Femme ou Homme pour chaque passager et cliquez sur <b>Enregistrer</b>. Il est nécessaire pour affecter une cabine partagée.</li>
     <li>Onglet <b>Surclassement payant</b> : <b>toutes les catégories</b> sont proposées comme destinations. Chaque carte indique la <b>disponibilité réelle</b> (« 4 lits · 2 cabines disponibles ») ou <b>« 0 disponible »</b> avec la raison (par exemple « Sexe des passagers non renseigné » ou « Pas assez de lits libres »), et le <b>prix</b>. Une catégorie à « 0 disponible » est grisée.</li>
-    <li>Choisissez une cabine dans la liste. Les passagers sont placés lit par lit : « Pax 1 → 7101A, Pax 2 → 7101B ». Une cabine déjà partagée affiche ses lits libres et son sexe (« 1 lit libre · F »).</li>
+    <li>Choisissez une cabine dans la liste. Le passager est placé dans un lit : « Pax 2 → 7101B » (le numéro de passager est celui de la réservation). Une cabine déjà partagée affiche ses lits libres et son sexe (« 1 lit libre · F »).</li>
     <li>Si la cabine est vide et a plus de lits que de passagers, réglez les <b>lits supplémentaires</b> (section 8).</li>
     <li>Vérifiez le prix et le résumé, puis <b>Confirmer le surclassement</b>. L'ancienne installation est libérée (une cabine passe en LS) et les <b>reçus</b> sont prêts : <b>Imprimer les reçus (P, B, R)</b>.</li>
   </ol>
@@ -217,7 +229,7 @@
     <li>Deux types de changement : <b>surclassement payant</b> (50 € le lit, suite 200 €) et <b>changement gratuit (0 €)</b> avec motif obligatoire (VIP : n° de bon).</li>
     <li>Une cabine <b>vide</b> n'est affectable que si elle est <b>LP</b> ; une cabine <b>partagée</b> ne reçoit que des passagers du <b>même sexe</b> ; une cabine <b>exclusive</b> n'est jamais proposée. Les lits achetés non occupés restent <b>RÉSERVÉS</b>.</li>
     <li>Les états LP / LS / OP / OS concernent les cabines et les suites, pas les fauteuils.</li>
-    <li>Le dossier doit tenir : autant de lits que de passagers (les fauteuils : un fauteuil libre par passager).</li>
+    <li>Chaque passager se traite séparément (un lit par passager). Les passagers d'un même dossier peuvent se retrouver dans la même cabine : elle est alors <b>exclusive</b> si leur dossier tient tous les lits.</li>
     <li>Le prix est calculé depuis l'installation d'origine. Modifier = annuler (lignes négatives) + recréer.</li>
     <li>Chaque opération donne un reçu P, B, R numéroté et une ligne de l'état journalier.</li>
   </ul>

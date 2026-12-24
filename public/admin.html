@@ -58,7 +58,7 @@
     <!-- ===== Tarification ===== -->
     <section class="panel" id="tab-prices" hidden>
       <h2>Tarification des surclassements</h2>
-      <p class="muted">Toutes les catégories sont des destinations possibles : la tarification fixe seulement le <b>prix</b>. Le tarif général de départ est <b>« Toutes les catégories → Toutes les catégories : 50 € le lit »</b> et <b>« Toutes → suites (A6E) : 200 € la cabine entière »</b>. Ajoutez une ligne pour un trajet particulier (par exemple EF → A4E avec un prix pour 1 lit et un prix pour les 4 lits) : la ligne la plus précise est prioritaire. Le <b>prix d'un lit</b> est facturé pour chaque lit pris ; le <b>prix de la cabine entière</b> s'applique quand le passager prend tous les lits (cabine exclusive) ; s'il est seul renseigné, seule la cabine entière est vendue (suites). « EF » = fauteuil Pullman (PS), qui n'est une destination payante que s'il a sa propre ligne. Un changement dans la même catégorie n'est pas un surclassement : c'est un <b>changement gratuit</b>, avec motif obligatoire.</p>
+      <p class="muted">Toutes les catégories sont des destinations possibles : la tarification fixe seulement le <b>prix</b>. Le tarif général de départ est <b>« Toutes les catégories → Toutes les catégories : 50 € le lit »</b> et <b>« Toutes → suites (A6E) : 200 € la cabine entière »</b>. Ajoutez une ligne pour un trajet particulier (par exemple EF → A4E avec un prix pour 1 lit et un prix pour les 4 lits) : la ligne la plus précise est prioritaire. Le <b>prix d'un lit</b> est facturé pour chaque lit pris ; le <b>prix de la cabine entière</b> s'applique quand le passager prend tous les lits (cabine exclusive) ; s'il est seul renseigné, seule la cabine entière est vendue (suites). « EF » = fauteuil Pullman (PS), qui n'est une destination payante que pour un passager <b>sans installation</b> (billet sans cabine ni fauteuil, origine « Sans installation ») et seulement s'il a sa propre ligne : <b>Sans installation → EF est à tarifer</b>. Un changement dans la même catégorie n'est pas un surclassement : c'est un <b>changement gratuit</b>, avec motif obligatoire.</p>
       <div class="tablewrap"><table class="utable" id="ptable"></table></div>
       <div class="btns" style="margin-top:.8rem">
         <button class="btn" id="p-add">Ajouter une ligne</button>
@@ -151,8 +151,8 @@
     };
 
     // ---- Tarification --------------------------------------------------------------
-    const catName = (c) => (c === "*" ? "Toutes les catégories" : c === "PS" ? "EF — Fauteuil Pullman (PS)" : `${c} — ${(categories.find((x) => x.code === c) || {}).label || ""}`);
-    const catOptions = (sel, withAll) => (withAll ? `<option value="*"${sel === "*" ? " selected" : ""}>Toutes les catégories</option>` : "") + categories.map((c) => `<option value="${c.code}"${sel === c.code ? " selected" : ""}>${esc(catName(c.code))}</option>`).join("");
+    const catName = (c) => (c === "*" ? "Toutes les catégories" : c === "NONE" ? "Sans installation (billet sans cabine ni fauteuil)" : c === "PS" ? "EF — Fauteuil Pullman (PS)" : `${c} — ${(categories.find((x) => x.code === c) || {}).label || ""}`);
+    const catOptions = (sel, withAll, withNone) => (withAll ? `<option value="*"${sel === "*" ? " selected" : ""}>Toutes les catégories</option>` : "") + (withNone ? `<option value="NONE"${sel === "NONE" ? " selected" : ""}>${esc(catName("NONE"))}</option>` : "") + categories.map((c) => `<option value="${c.code}"${sel === c.code ? " selected" : ""}>${esc(catName(c.code))}</option>`).join("");
 
     function renderPrices() {
       const t = $("ptable");
@@ -160,7 +160,7 @@
       const tb = mk("tbody");
       routes.forEach((r, i) => {
         const tr = mk("tr");
-        tr.innerHTML = `<td><select data-k="from">${catOptions(r.from, true)}</select></td><td><select data-k="to">${catOptions(r.to, true)}</select></td>
+        tr.innerHTML = `<td><select data-k="from">${catOptions(r.from, true, true)}</select></td><td><select data-k="to">${catOptions(r.to, true)}</select></td>
           <td><input type="number" min="0" step="0.01" data-k="bed" value="${r.bed ?? ""}" placeholder="à définir" /></td>
           <td><input type="number" min="0" step="0.01" data-k="cabin" value="${r.cabin ?? ""}" placeholder="à définir" /></td><td></td>`;
         const del = mk("button", "btn"); del.textContent = "Supprimer"; del.onclick = () => { readRoutes(); routes.splice(i, 1); renderPrices(); };

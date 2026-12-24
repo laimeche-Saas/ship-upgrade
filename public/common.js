@@ -3,7 +3,7 @@ const eur = (n, cur = "EUR") => new Intl.NumberFormat("fr-FR", { style: "currenc
 const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const fmtDateTime = (iso) => new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
 const layoutText = (layout) => layout.map((p) => `Pax ${p.n} → ${p.bedId}`).join(" · ");
-const fromText = (e) => `${e.from.cabinIds.join(", ")} (${e.from.categories.join("/")})`;
+const fromText = (e) => (e.from.cabinIds.length ? `${e.from.cabinIds.join(", ")} (${e.from.categories.join("/")})` : "Sans installation");
 const toText = (e) => `${e.to.cabinId} (${e.to.category})`;
 
 /** Départ choisi : paramètre ?dep= de l'adresse, sinon le dernier départ choisi sur ce poste. */

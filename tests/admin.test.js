@@ -113,10 +113,10 @@ test("tarification : seul l'administrateur modifie ; validation ; effet sur les 
   assert.strictEqual((await call("PUT", "/api/prices", { cookie: admin, body: { routes: set } })).status, 200);
 
   const list = (await call("GET", "/api/bookings", { cookie: rec })).json;
-  const b = list.find((x) => x.paxCount === 1 && x.categories[0] === "PS");
-  await call("POST", `/api/bookings/${b.bookingNumber}/status`, { cookie: rec, body: { status: "EMBARKED" } });
-  await call("POST", `/api/bookings/${b.bookingNumber}/gender`, { cookie: rec, body: { genders: { 1: "M" } } });
-  const o = (await call("GET", `/api/bookings/${b.bookingNumber}/upgrade-options`, { cookie: rec })).json;
+  const b = list.find((x) => x.paxTotal === 1 && x.categories[0] === "PS");
+  await call("POST", `/api/bookings/${b.id}/status`, { cookie: rec, body: { status: "EMBARKED" } });
+  await call("POST", `/api/bookings/${b.id}/gender`, { cookie: rec, body: { genders: { 1: "M" } } });
+  const o = (await call("GET", `/api/bookings/${b.id}/upgrade-options`, { cookie: rec })).json;
   const a4e = o.options.find((x) => x.category === "A4E");
   assert.strictEqual(a4e.price.total, 30);
   assert.ok(a4e.freeCabins.length > 0);
@@ -133,11 +133,11 @@ test("changement gratuit : opération « free_change » ; le sexe se saisit avec
   assert.strictEqual((await free(cab)).status, 403);
   assert.strictEqual((await free(com)).status, 403);
   assert.notStrictEqual((await free(rec)).status, 403); // 404 : le droit est là
-  assert.strictEqual((await call("POST", "/api/bookings/291957/gender", { cookie: cab, body: { genders: { 1: "F" } } })).status, 403);
+  assert.strictEqual((await call("POST", "/api/bookings/291957-1/gender", { cookie: cab, body: { genders: { 1: "F" } } })).status, 403);
 
   await call("PATCH", "/api/users/commercial", { cookie: admin, body: { permissions: ["view", "upgrade", "free_change"] } });
   assert.notStrictEqual((await free(com)).status, 403);
-  assert.strictEqual((await call("POST", "/api/bookings/291957/gender", { cookie: rec, body: { genders: { 1: "X" } } })).status, 400);
+  assert.strictEqual((await call("POST", "/api/bookings/291957-1/gender", { cookie: rec, body: { genders: { 1: "X" } } })).status, 400);
 });
 
 test("plans de cabinage : import d'un PDF pour un autre départ, noms Commandant / Commissaire, suppression", async () => {
@@ -161,11 +161,11 @@ test("plans de cabinage : import d'un PDF pour un autre départ, noms Commandant
   assert.strictEqual(imported.captain, "Karim Benali");
 
   // chaque départ a ses propres opérations
-  await call("POST", "/api/bookings/291957/status?dep=TST-20261214-1800", { cookie: admin, body: { status: "CHECKED_IN" } }); // déjà checked-in : refusé, mais pas d'effet ailleurs
-  const emb = await call("POST", "/api/bookings/291957/status?dep=TST-20261214-1800", { cookie: admin, body: { status: "EMBARKED" } });
+  await call("POST", "/api/bookings/291957-1/status?dep=TST-20261214-1800", { cookie: admin, body: { status: "CHECKED_IN" } }); // déjà checked-in : refusé, mais pas d'effet ailleurs
+  const emb = await call("POST", "/api/bookings/291957-1/status?dep=TST-20261214-1800", { cookie: admin, body: { status: "EMBARKED" } });
   assert.strictEqual(emb.status, 200);
-  const here = (await call("GET", "/api/bookings/291957?dep=TST-20261214-1800", { cookie: admin })).json;
-  const there = (await call("GET", "/api/bookings/291957", { cookie: admin })).json;
+  const here = (await call("GET", "/api/bookings/291957-1?dep=TST-20261214-1800", { cookie: admin })).json;
+  const there = (await call("GET", "/api/bookings/291957-1", { cookie: admin })).json;
   assert.strictEqual(here.status, "EMBARKED");
   assert.strictEqual(there.status, "CHECKED_IN");
   assert.strictEqual((await call("GET", "/api/cabins?dep=INCONNU", { cookie: admin })).status, 404);
@@ -185,4 +185,19 @@ test("plans de cabinage : import d'un PDF pour un autre départ, noms Commandant
   assert.strictEqual((await call("DELETE", "/api/departures/CRA-20261214-1800", { cookie: admin })).status, 409); // le départ d'exemple reste
   assert.strictEqual((await call("DELETE", "/api/departures/TST-20261214-1800", { cookie: admin })).status, 200);
   assert.strictEqual((await call("GET", "/api/departures", { cookie: admin })).json.length, 1);
+});
+
+test("passager sans installation : saisi à la main par la réception, refusé au cabinier", async () => {
+  const rec = await as("reception", "reception2026");
+  const cab = await as("cabinier", "nouveaumdp1");
+  const body = { lastName: "Dupont", firstName: "Jean", bookingNumber: "WALK-777", gender: "M" };
+  assert.strictEqual((await call("POST", "/api/bookings", { cookie: cab, body })).status, 403);
+  assert.strictEqual((await call("POST", "/api/bookings", { cookie: rec, body: { ...body, bookingNumber: "x" } })).status, 400);
+  const ok = await call("POST", "/api/bookings", { cookie: rec, body });
+  assert.strictEqual(ok.status, 201);
+  assert.strictEqual(ok.json.id, "WALK-777-1");
+  assert.deepStrictEqual(ok.json.cabinIds, []);
+  const list = (await call("GET", "/api/bookings", { cookie: rec })).json;
+  assert.ok(list.some((b) => b.id === "WALK-777-1" && b.walkIn));
+  assert.strictEqual((await call("POST", "/api/bookings", { cookie: rec, body })).status, 409); // déjà dans la liste
 });

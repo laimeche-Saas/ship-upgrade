@@ -3,72 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Surclassement passagers</title>
+  <title>Surclassement des passagers</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="top">
-    <div class="top-main">
-      <label class="label" for="dep-select">Départ</label>
-      <select id="dep-select" class="dep-select"></select>
-      <h1 id="route">Chargement…</h1>
-      <p id="ship-name" class="sub"></p>
-    </div>
-    <div class="top-when">
-      <strong id="dep-time"></strong>
-      <span id="dep-date"></span>
-      <span id="arr" class="arr"></span>
-      <span class="top-links"><a id="lnk-statement" class="top-link" href="statement.html" target="_blank" hidden>État journalier</a> <a id="lnk-admin" class="top-link" href="admin.html" target="_blank" hidden>Administration</a> <a class="top-link" href="guide.html" target="_blank">Guide</a></span>
-      <span class="who"><span id="who"></span> <button id="logout" class="linkbtn">Déconnexion</button></span>
-    </div>
-  </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M2 19c2.2 0 2.2 1.5 5 1.5S9.8 19 12 19s2.8 1.5 5 1.5S19.8 19 22 19"/><path d="M4.5 16 3 10.5l9-3.5 9 3.5L19.5 16z"/><path d="M12 7V3.5M9 4.5h6"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h5v17H6a2 2 0 00-2 2z"/><path d="M20 5a2 2 0 00-2-2h-5v17h5a2 2 0 012 2z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 010 6.6M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 106 15.5M4 10h9M4 14h8"/></symbol>
+  </svg>
 
-  <main class="layout" id="layout">
-    <section class="panel" id="pax-panel" aria-labelledby="pax-title">
-      <h2 id="pax-title">Passagers <span id="pax-count" class="count"></span></h2>
-      <input id="search" class="search" type="search" placeholder="Nom ou n° de booking" aria-label="Rechercher un passager" />
-      <div class="filters" role="group" aria-label="Filtrer par statut">
-        <button data-filter="ALL" class="on">Tous</button>
-        <button data-filter="CHECKED_IN">Checked-in</button>
-        <button data-filter="EMBARKED">Embarqués</button>
+  <div class="app">
+    <header class="appbar">
+      <div class="brand">
+        <span class="logo"><svg class="ic"><use href="#i-ship"/></svg></span>
+        <div><b>Surclassement</b><span>Gestion des installations à bord</span></div>
       </div>
-      <ul id="pax-list" class="pax-list"></ul>
-    </section>
 
-    <section class="panel plan" aria-labelledby="plan-title">
-      <div class="plan-head">
-        <h2 id="plan-title">Plan du navire</h2>
-        <div class="toolbar">
-          <button class="tbtn" id="zoom-out" aria-label="Réduire les cabines">−</button>
-          <button class="tbtn" id="zoom-fit">Ajuster</button>
-          <button class="tbtn" id="zoom-in" aria-label="Agrandir les cabines">+</button>
-          <button class="tbtn" id="wide" aria-pressed="false">Plan seul</button>
-          <button class="tbtn primary" id="clean-all" hidden>Nettoyage terminé : LS → LP</button>
-          <button class="tbtn" id="arrival" hidden>Simuler l'arrivée du navire</button>
+      <div class="voyage-card">
+        <div class="vc-main">
+          <label class="label" for="dep-select">Départ</label>
+          <select id="dep-select" class="dep-select"></select>
+        </div>
+        <div class="vc-route">
+          <h1 id="route">Chargement…</h1>
+          <p id="ship-name" class="sub"></p>
+        </div>
+        <div class="vc-time">
+          <strong id="dep-time"></strong>
+          <span id="dep-date"></span>
+          <span id="arr" class="arr"></span>
         </div>
       </div>
-      <ul class="legend" id="legend" aria-label="Légende">
-        <li><i class="sw lp"></i><b class="code">LP</b>Libre propre <b id="n-LP"></b></li>
-        <li><i class="sw ls"></i><b class="code">LS</b>Libre sale <b id="n-LS"></b></li>
-        <li><i class="sw reserved"></i>Réservée <b id="n-RES"></b></li>
-        <li><i class="sw occupied"></i><b class="code">OP</b>Occupée <b id="n-OP"></b></li>
-        <li><i class="sw part"></i>Occupée, lits libres <b id="n-PART"></b></li>
-        <li><i class="sw os"></i><b class="code">OS</b>Hors service <b id="n-OS"></b></li>
-        <li><i class="sw seat"></i>Fauteuils libres <b id="n-SEAT"></b></li>
-      </ul>
-      <p class="muted legend-note">Chaque tuile est divisée par lit : vert = libre, orange = réservé (y compris un lit acheté non occupé), rouge = occupé. Badges : <b>EX</b> cabine exclusive, <b>F</b> / <b>H</b> cabine partagée réservée aux femmes / aux hommes. Les états LP/LS/OP/OS concernent les cabines et les suites, pas les fauteuils.</p>
-      <p id="voyage-banner" class="banner" hidden></p>
-      <p id="hint" class="hint"></p>
-      <div class="ends"><span>◄ Poupe</span><span>Proue ►</span></div>
-      <div id="ship-scroll" class="ship-scroll"><div id="ship" class="ship"></div></div>
+
+      <nav class="nav" aria-label="Navigation">
+        <a id="lnk-statement" class="navlink" href="statement.html" target="_blank" hidden><svg class="ic"><use href="#i-receipt"/></svg>État journalier</a>
+        <a id="lnk-admin" class="navlink" href="admin.html" target="_blank" hidden><svg class="ic"><use href="#i-shield"/></svg>Administration</a>
+        <a class="navlink" href="guide.html" target="_blank"><svg class="ic"><use href="#i-book"/></svg>Guide</a>
+      </nav>
+
+      <div class="user">
+        <span class="avatar" id="avatar">?</span>
+        <div class="who"><b id="who-name"></b><span id="who-role"></span></div>
+        <button id="logout" class="iconbtn" title="Déconnexion" aria-label="Déconnexion"><svg class="ic"><use href="#i-out"/></svg></button>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Indicateurs">
+      <div class="kpi"><span class="kpi-ic"><svg class="ic"><use href="#i-users"/></svg></span><div><span class="kpi-l">Passagers embarqués</span><b id="kpi-pax">–</b><span class="kpi-s" id="kpi-pax-sub"></span></div></div>
+      <div class="kpi"><span class="kpi-ic g"><svg class="ic"><use href="#i-bed"/></svg></span><div><span class="kpi-l">Cabines LP disponibles</span><b id="kpi-cab">–</b><span class="kpi-s" id="kpi-cab-sub"></span></div></div>
+      <div class="kpi"><span class="kpi-ic a"><svg class="ic"><use href="#i-up"/></svg></span><div><span class="kpi-l">Surclassements et changements</span><b id="kpi-up">–</b><span class="kpi-s" id="kpi-up-sub"></span></div></div>
+      <div class="kpi"><span class="kpi-ic r"><svg class="ic"><use href="#i-euro"/></svg></span><div><span class="kpi-l">Recette nette</span><b id="kpi-rev">–</b><span class="kpi-s" id="kpi-rev-sub"></span></div></div>
     </section>
-  </main>
+
+    <main class="workspace" id="layout">
+      <section class="panel list-panel" id="pax-panel" aria-labelledby="pax-title">
+        <div class="panel-head">
+          <h2 id="pax-title">Passagers <span id="pax-count" class="count"></span></h2>
+          <button id="add-pax" class="btn small primary" hidden><svg class="ic"><use href="#i-plus"/></svg>Sans installation</button>
+        </div>
+        <label class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Nom ou n° de réservation" aria-label="Rechercher un passager" /></label>
+        <div class="filters" role="group" aria-label="Filtrer par statut">
+          <button data-filter="ALL" class="on">Tous</button>
+          <button data-filter="CHECKED_IN">Checked-in</button>
+          <button data-filter="EMBARKED">Embarqués</button>
+        </div>
+        <ul id="pax-list" class="pax-list"></ul>
+      </section>
+
+      <section class="panel plan" aria-labelledby="plan-title">
+        <div class="panel-head">
+          <div><h2 id="plan-title">Plan du navire</h2></div>
+          <div class="toolbar">
+            <div class="grp">
+              <button class="tbtn" id="zoom-out" aria-label="Réduire les cabines">−</button>
+              <button class="tbtn" id="zoom-fit">Ajuster</button>
+              <button class="tbtn" id="zoom-in" aria-label="Agrandir les cabines">+</button>
+            </div>
+            <button class="tbtn" id="wide" aria-pressed="false">Plan seul</button>
+            <button class="tbtn primary" id="clean-all" hidden>Nettoyage terminé : LS → LP</button>
+            <button class="tbtn" id="arrival" hidden>Simuler l'arrivée du navire</button>
+          </div>
+        </div>
+        <ul class="legend" id="legend" aria-label="Légende">
+          <li><i class="sw lp"></i><b class="code">LP</b>Libre propre <b id="n-LP"></b></li>
+          <li><i class="sw ls"></i><b class="code">LS</b>Libre sale <b id="n-LS"></b></li>
+          <li><i class="sw reserved"></i>Réservée <b id="n-RES"></b></li>
+          <li><i class="sw occupied"></i><b class="code">OP</b>Occupée <b id="n-OP"></b></li>
+          <li><i class="sw part"></i>Occupée, lits libres <b id="n-PART"></b></li>
+          <li><i class="sw os"></i><b class="code">OS</b>Hors service <b id="n-OS"></b></li>
+          <li><i class="sw seat"></i>Fauteuils libres <b id="n-SEAT"></b></li>
+        </ul>
+        <details class="legend-note"><summary>Comment lire le plan</summary><p class="muted">Chaque tuile est divisée par lit : vert = libre, orange = réservé (y compris un lit acheté non occupé), rouge = occupé. Badges : <b>EX</b> cabine exclusive, <b>F</b> / <b>H</b> cabine partagée réservée aux femmes / aux hommes. Les états LP/LS/OP/OS concernent les cabines et les suites, pas les fauteuils.</p></details>
+        <p id="voyage-banner" class="banner" hidden></p>
+        <p id="hint" class="hint"></p>
+        <div class="ends"><span>◄ Poupe</span><span>Proue ►</span></div>
+        <div id="ship-scroll" class="ship-scroll"><div id="ship" class="ship"></div></div>
+      </section>
+    </main>
+  </div>
 
   <dialog id="dlg" aria-labelledby="dlg-name">
     <div class="dlg-head">
-      <div>
-        <h2 id="dlg-name"></h2>
-        <p id="dlg-sub" class="sub"></p>
+      <div class="dlg-title">
+        <span class="avatar lg" id="dlg-av">?</span>
+        <div>
+          <h2 id="dlg-name"></h2>
+          <p id="dlg-sub" class="sub"></p>
+        </div>
       </div>
       <button id="dlg-close" class="x" aria-label="Fermer">&times;</button>
     </div>
@@ -77,27 +127,44 @@
 
   <dialog id="cdlg" aria-labelledby="cdlg-name">
     <div class="dlg-head">
-      <div>
-        <h2 id="cdlg-name"></h2>
-        <p id="cdlg-sub" class="sub"></p>
+      <div class="dlg-title">
+        <div>
+          <h2 id="cdlg-name"></h2>
+          <p id="cdlg-sub" class="sub"></p>
+        </div>
       </div>
       <button id="cdlg-close" class="x" aria-label="Fermer">&times;</button>
     </div>
     <div id="cdlg-body" class="dlg-body"></div>
   </dialog>
 
+  <dialog id="pdlg" aria-labelledby="pdlg-title">
+    <div class="dlg-head">
+      <div class="dlg-title"><div><h2 id="pdlg-title">Passager sans installation</h2><p class="sub">Billet acheté sans cabine ni fauteuil : il pourra acheter une installation à bord.</p></div></div>
+      <button id="pdlg-close" class="x" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="dlg-body">
+      <div class="formgrid">
+        <label class="field">Nom<input id="p-last" autocomplete="off" maxlength="40" /></label>
+        <label class="field">Prénom<input id="p-first" autocomplete="off" maxlength="40" /></label>
+        <label class="field">N° de réservation<input id="p-book" autocomplete="off" maxlength="20" placeholder="ex. 312345" /></label>
+        <label class="field">Sexe<select id="p-gender" class="fld"><option value="">Non renseigné</option><option value="F">Femme</option><option value="M">Homme</option></select></label>
+      </div>
+      <p class="muted">Si le numéro de réservation existe déjà, le passager est ajouté à ce dossier (même numéro, ligne séparée). Le passager apparaît dans la liste avec « Sans installation ».</p>
+      <p id="p-err" class="err" role="alert"></p>
+      <div class="btns"><button id="p-save" class="btn primary">Ajouter le passager</button><button id="p-cancel" class="btn">Annuler</button></div>
+    </div>
+  </dialog>
+
   <dialog id="ldlg" aria-labelledby="ldlg-title">
     <div class="dlg-head">
-      <div>
-        <h2 id="ldlg-title">Connexion</h2>
-        <p class="sub">Accès réservé au personnel</p>
-      </div>
+      <div class="dlg-title"><span class="logo"><svg class="ic"><use href="#i-ship"/></svg></span><div><h2 id="ldlg-title">Connexion</h2><p class="sub">Accès réservé au personnel</p></div></div>
     </div>
     <div class="dlg-body">
       <label class="field">Identifiant<input id="l-user" autocomplete="username" /></label>
       <label class="field">Mot de passe<input id="l-pass" type="password" autocomplete="current-password" /></label>
       <p id="l-err" class="err" role="alert"></p>
-      <button id="l-go" class="btn primary">Se connecter</button>
+      <button id="l-go" class="btn primary wide">Se connecter</button>
     </div>
   </dialog>
 
